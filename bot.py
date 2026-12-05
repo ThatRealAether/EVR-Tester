@@ -85,7 +85,7 @@ GAME_DATA = {
         "zoombox": "## __Zoombox__\n"
                 "You and everyone present are given a clicker, then an image will appear on screen that is very zoomed in, the faster you guess correctly, the more points you earn. The ones with the least points at the end, die.",
         "crates": "## __Crates__\n"
-                "You and everyone present are put on a double layered bed of crates, every crate you walk on crumbles from beneath you, try to stay alive as long as you can."
+                "You and everyone present are put on a double layered bed of crates, every crate you walk on crumbles from beneath you, try to stay alive as long as you can.",
     }
 
 EVENT_ALIASES = {
