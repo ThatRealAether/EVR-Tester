@@ -9,7 +9,6 @@ import asyncio
 import json
 import asyncpg
 import re
-from team_cog import TeamCog
 from datetime import datetime
 
 app = Flask('')
@@ -143,13 +142,6 @@ class EventCog(commands.Cog):
                     "- **!search <game name>** — Show winners of a specific game mode\n"
                     "- **!allevents [@user]** - Lists every event registered under a user\n"
                     "- **!geninfo** - lists the credits and montage for Establishment Survival"
-                )),
-                ("Team Commands", (
-                    "# __Team Commands__\n"
-                    "- **!join <team_name>** - Join a preset team (Chaos, Revel, Hearth, Honor). Must have at least one event.\n"
-                    "- **!leave** - Leave your current team.\n"
-                    "- **!teamstats [team_name]** - Show stats of a team or your own team if no name provided.\n"
-                    "- **!leaderboard** - Show leaderboard of all teams by points.\n"
                 )),
                 ("Dev Commands", (
                     "**REQUIRES ADMIN PERMISSIONS TO USE**\n"
@@ -571,7 +563,6 @@ class EventCog(commands.Cog):
 
     @commands.command()
     async def stats(self, ctx, player: discord.Member = None):
-        team_cog = self.bot.get_cog("TeamCog")
 
         if player is None:
             stats = await self.get_stats()
@@ -611,18 +602,6 @@ class EventCog(commands.Cog):
                             except:
                                 member = None
                         mention = member.mention if member else f"<@{uid}>"
-                        team_display = ""
-                        if team_cog:
-                            team_id = await team_cog.get_user_team(uid)
-                            if team_id is not None:
-                                team_name = await team_cog.get_team_name_by_id(team_id)
-                                if team_name:
-                                    emoji = team_cog.TEAM_EMOJIS.get(team_name)
-                                    if emoji:
-                                        team_display = f"{emoji} {team_name} | "
-                        wins = data.get("wins", 0)
-                        br_placements = ", ".join(data.get("br_placements", [])) if data.get("br_placements") else "None"
-                        embed.description += f"**{idx}. {team_display}{mention}** — Wins: {wins}, BR Placements: {br_placements}\n\n"
                     return embed
 
                 @ui.button(label="Previous", style=discord.ButtonStyle.blurple)
@@ -654,16 +633,6 @@ class EventCog(commands.Cog):
                 await ctx.send(f"No stats found for {player.display_name}.")
                 return
 
-            team_display = ""
-            if team_cog:
-                team_id = await team_cog.get_user_team(uid)
-                if team_id is not None:
-                    team_name = await team_cog.get_team_name_by_id(team_id)
-                    if team_name:
-                        emoji = team_cog.TEAM_EMOJIS.get(team_name.lower())
-                        if emoji:
-                            team_display = f"{emoji} {team_name} "
-
             placements = ", ".join(data["br_placements"]) if data["br_placements"] else "None"
             events_list = data["events"] if data["events"] else []
             marathon_wins = data["marathon_wins"]
@@ -675,10 +644,6 @@ class EventCog(commands.Cog):
             if remaining > 0:
                 display_events += f"\n+{remaining} more..."
 
-            embed = discord.Embed(
-                title=f"Stats for {team_display}{player.display_name}",
-                color=discord.Color.dark_teal()
-            )
             embed.add_field(name="Wins", value=str(data['wins']), inline=False)
             embed.add_field(name="Battle Royal Placements", value=placements, inline=False)
             embed.add_field(name="Events", value=display_events if display_events else "None", inline=False)
@@ -973,7 +938,6 @@ class DiscordBot(commands.Bot):
 
     async def setup_hook(self):
         await self.add_cog(EventCog(self, self.pool))
-        await self.add_cog(TeamCog(self, self.pool))
         self.logger.info("Cogs loaded.")
 
     async def on_ready(self):
