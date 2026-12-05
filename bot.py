@@ -240,7 +240,7 @@ class EventCog(commands.Cog):
 
     async def get_stats(self):
         async with self.pool.acquire() as conn:
-            rows = await conn.fetch("SELECT user_id, wins, br_placements, events, marathon_wins FROM stats")
+            rows = await conn.fetch("SELECT user_id, wins, br_placements, events, marathon_wins, is_tester FROM stats")
             data = {}
             for row in rows:
                 data[row['user_id']] = {
@@ -248,13 +248,14 @@ class EventCog(commands.Cog):
                     "br_placements": row['br_placements'] or [],
                     "events": row['events'] or [],
                     "marathon_wins": row['marathon_wins'] or 0,
+                    "is_tester": bool(row['is_tester']),
                 }
             return data
 
     async def get_user_stats(self, user_id):
         async with self.pool.acquire() as conn:
             row = await conn.fetchrow(
-                "SELECT wins, br_placements, events, marathon_wins FROM stats WHERE user_id=$1",
+                "SELECT wins, br_placements, events, marathon_wins, is_tester FROM stats WHERE user_id=$1",
                 user_id
             )
             if row:
@@ -269,9 +270,10 @@ class EventCog(commands.Cog):
                     "br_placements": br_placements,
                     "events": events,
                     "marathon_wins": row['marathon_wins'] or 0,
+                    "is_tester": bool(row['is_tester']),
                 }
             else:
-                return {"wins": 0, "br_placements": [], "events": [], "marathon_wins": 0}
+                return {"wins": 0, "br_placements": [], "events": [], "marathon_wins": 0, "is_tester": False}
 
 
     @commands.command()
@@ -326,6 +328,26 @@ class EventCog(commands.Cog):
             await ctx.send(f"Recorded non-battle royal event **{event_name}** for {player.display_name} on {date}.")
 
         await self.save_user_stats(uid, wins, br_placements, events, marathon_wins)
+
+    @commands.command()
+    @commands.has_permissions(administrator=True)
+    async def toggletester(self, ctx, player: discord.member):
+        uid = str(player.id)
+        async with self.pool.acquire() as conn:
+            row = await con.fetchrow("SELECT is_tester FROM stats WHERE user_id = $1", uid)
+            new_status = not (row["is_tester"] if row and row ["is_tester"] is not None else False)
+            await conn.execute(
+                """
+                INSERT INTO stats (user_id, is_tester)
+                VALUES ($1, $2)
+                ON CONFLICT (user_id) DO UPDATE
+                SET is_tester = EXCLUDED.is_tester
+                """,
+                uid, new_status
+            )
+
+        state = "added `[🔧]` to" if new_status else "removed `[🔧]` from"
+        await ctx.send(f"✅ Successfully {state} **{player.display_name}**.")
 
     
     @commands.command()
@@ -633,10 +655,11 @@ class EventCog(commands.Cog):
                             except:
                                 member = None
                         mention = member.mention if member else f"<@{uid}>"
+                        tester_badge = " [🔧]" if data.get("is_tester") else ""
                         wins = data.get("wins", 0)
                         marathon = data.get("marathon_wins", 0)
                         extra = f" | Marathon Wins: **{marathon}**" if marathon > 0 else ""
-                        embed.description += f"**{idx}.** {mention} — **{wins}** wins{extra}\n"
+                        embed.description += f"**{idx}.** {mention}{tester_badge} — **{wins}** wins{extra}\n"
                     return embed
 
                 @ui.button(label="Previous", style=discord.ButtonStyle.blurple)
@@ -664,7 +687,7 @@ class EventCog(commands.Cog):
         else:
             uid = str(player.id)
             data = await self.get_user_stats(uid)
-            if not data or (data["wins"] == 0 and not data["br_placements"] and not data["events"] and data["marathon_wins"] == 0):
+            if not data or (data["wins"] == 0 and not data["br_placements"] and not data["events"] and data["marathon_wins"] == 0 and not data["is_tester"]):
                 await ctx.send(f"No stats found for {player.display_name}.")
                 return
 
@@ -679,8 +702,9 @@ class EventCog(commands.Cog):
             if remaining > 0:
                 display_events += f"\n+{remaining} more..."
 
+            tester_badge = " [🔧]" if data.get("is_tester") else ""
             embed = discord.Embed(
-                title=f"📊 Stats for {player.display_name}",
+                title=f"📊 Stats for {player.display_name}{tester_badge}",
                 color=discord.Color.dark_teal()
             )
             embed.add_field(name="Wins", value=str(data['wins']), inline=False)
