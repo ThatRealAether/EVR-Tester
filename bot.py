@@ -193,7 +193,8 @@ class EventCog(commands.Cog):
                     "**!rannum**\n"
                     "**!superman** - you will die. do not use this.\n"
                     "**!theycallme**\n"
-                    "**!evilfuckingbabies**"
+                    "**!evilfuckingbabies**\n"
+                    "**!itstime**"
                 ))
             ]
             self.update_buttons()
