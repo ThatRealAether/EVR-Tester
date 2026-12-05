@@ -162,11 +162,12 @@ class EventCog(commands.Cog):
                     "- **!stats [@user]** - Displays the stats of a specific user\n"
                     "- **!index** — Show list of game modes (reply with name to see description)\n"
                     "- **!search <game name>** — Show winners of a specific game mode\n"
+                    "- **!variety [@user]** - Displays the amount of event wins they have, and their most commonly won events\n"
                     "- **!allevents [@user]** - Lists every event registered under a user\n"
                     "- **!geninfo** - lists the credits and montage for Establishment Survival"
                 )),
                 ("Dev Commands", (
-                    "**REQUIRES ADMIN PERMISSIONS TO USE**\n"
+                    "**REQUIRES HOST PERMISSIONS TO USE**\n"
                     "- **!eventreg** - Log an event\n"
                     "  - `Example: !eventreg @User Cooking false 7/25`\n"
                     "  - `BR Example: !eventreg @User Cooking true 1st 8/17`\n"
@@ -179,7 +180,8 @@ class EventCog(commands.Cog):
                     "- **!clearall [@user]** - Clear all stats for a user\n"
                     "- **!clearrec [@user]** - Clear most recent stat for a user\n"
                     "- **!clone [@user1] [@user2]** - Clone event registries from one user to another\n"
-                    
+                    "- **!recalc [@user]** - Recalculates the amount of wins a given user has\n"
+                    "- **!checkplacements [@user]** - Displays the raw data array for BR placments for a given user. Used for debugging purposes"
                 )),
                 ("Secret Commands", (
                     "# __Secret Commands__\n"
