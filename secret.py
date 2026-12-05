@@ -16,7 +16,8 @@ class Secret(commands.Cog):
             "**!killaether**\n"
             "**!omegaflowey**\n"
             "**!imstrong**\n"
-            "**!rannum**"
+            "**!rannum**"\n"
+            "**!theycallme**"
         )
         await ctx.send(commands_list)
 
@@ -64,6 +65,11 @@ class Secret(commands.Cog):
     @commands.command()
     async def imstrong(self, ctx):
         gif_url = "https://tenor.com/view/goku-prowler-goku-goku-mad-goku-dbs-dbs-gif-11120329515669448575"
+        await ctx.send(gif_url)
+
+    @commands.command()
+    async def theycallme(self, ctx):
+        gif_url = "https://klipy.com/gifs/lord-verity-8"
         await ctx.send(gif_url)
 
     @commands.command()
