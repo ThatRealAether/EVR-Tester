@@ -36,6 +36,12 @@ GAME_DATA = {
                 "You are trapped in a facility with your peers, it does not matter if they die, all that matters is that *you* survive. Your goal is to capture as much paranormal activity as possible on your body \"camera\". This can range from a tray floating, random sounds, or the ghost itself, though it is recommended that you avoid seeing the ghost, those that do usually never live to tell the tale.",
         "liminality": "## __Liminality__\n"
                 "You and everyone else present is thrown into a liminal space with a monster lurking around the premises, try to stay quiet and low to the ground, other instructions are given by the bot that roams those halls.",
+        "night forest": "## __Night Forest__\n"
+                "You and a bunch of your peers decided to go wandering into a remote forest. There is an eldritch monster waiting for you in those woods. Stay alive as long as you can and pray it doesnt find you.",
+        "nightwatch": "## __Nightwatch__\n"
+                "No descriptor is provided, you must make it to nightwatch yourself to find out.",
+        "funhouse": "## __Funhouse__\n"
+                "No descriptor is provided, you must make it to funhouse yourself to find out.",
     },
     "Free For All": {
         "troll on the bridge": "## __Troll on the Bridge__\n"
@@ -48,8 +54,10 @@ GAME_DATA = {
                 "Hook Chasers is all about aerial tag, everyone except one random person every round. The tagger's goal is to tag everyone, the runner's goal is to run away, the time for each round ranges from 8-15 minutes depending on player count. The tagger gets points for tagging people, runners get points for time alive, the person with the least amount of points every round dies.",
         "karts": "## __Karts__\n"
                 "You and your peers are placed onto a racetrack, your goal is to not be in one of the last 2 positions when you finish, if you are, you get eliminated from the event. Each track has its own obstacles that you need to avoid ranging from icy floors, to giant pinballs in the sky.",
-        "spy check": "## __Spy Check__\n"
-                "A group of 6 at a time is brought up to a stand where everyone has to answer questions, the spy does not get to know the question. After a certain amount of rounds if the spy is not found then the spy wins. If the spy is found, the spy dies, if the spy is not found, they get to sit out, and a random innocent dies.",
+        "art contest": "## __Art Contest__\n"
+                "You and everyone else present must draw whatever you want! (following rules ofc). There are no stakes when this game is being played, as it is usually the entire event itself. Your art will be presented to the host and it will be ranked as the following (placement/total). Multiple factors are taken into account, like presentation, story, and visuals. Have fun and relax!",
+        "build battle": "## __Build Battle__\n"
+                "Your goal is to build a base during the day, then during the night you will be attacked by monsters, you must fight them off so your base does not get destroyed. This will cycle until the fourth morning so you can repair damages. The ones with the most destroyed bases on the morning of day 3 are eliminated. If your base is completely destroyed before the final day, you are killed prematurely before day 4. On the third night, there is a massive monster that shows up.",
     },
     "Team Based": {
         # "locate the spy": "## __Locate the Spy__\n"
@@ -66,8 +74,19 @@ GAME_DATA = {
                 "You will be grouped into teams with other people, the teams range from sizes of 2 - 4. Your goal is to follow the prompt but to ALSO be entertaining! If you fail either the host will decide, or the audience will vote for you to move onto the next round or not.",
         "questionnaire": "## __Questionnaire__\n"
                 "The host will think of a prompt, your goal is to guess what it is in 10-15 questions. The questions *have* to be yes or no questions, the host will not respond otherwise, and if you repeatedly mess up you die. Once the questions are used up, the host will call on someone random, they can discuss what they think with their peers but if you get it wrong, you die.",
+    },
+    "Prebuilts": {
+        "find luigi": "## __Find Luigi__\n"
+            "Your goal is to find luigi like the mario kart ds minigame. Thats it.",
+        "spy check": "## __Spy Check__\n"
+                "A group of 6 at a time is brought up to a stand where everyone has to answer questions, the spy does not get to know the question. After a certain amount of rounds if the spy is not found then the spy wins. If the spy is found, the spy dies, if the spy is not found, they get to sit out, and a random innocent dies.",
+        "xcross": "## __Xcross__\n"
+                "You and everyone else present will take part in a gamemode where you fling discs at each other to try and eliminate them, the more people you get, the more points you have.",
+        "zoombox": "## __Zoombox__\n"
+                "You and everyone present are given a clicker, then an image will appear on screen that is very zoomed in, the faster you guess correctly, the more points you earn. The ones with the least points at the end, die.",
+        "crates": "## __Crates__\n"
+                "You and everyone present are put on a double layered bed of crates, every crate you walk on crumbles from beneath you, try to stay alive as long as you can."
     }
-}
 
 EVENT_ALIASES = {
     "Pizzeria Survival": ["Pizzeria Survival Hard", "Pizzeria Survival Normal", "Pizzeria Survival Easy", "Twisted Pizzeria"],
@@ -146,14 +165,14 @@ class EventCog(commands.Cog):
                 ("Dev Commands", (
                     "**REQUIRES ADMIN PERMISSIONS TO USE**\n"
                     "- **!eventreg** - Log an event\n"
-                    "  - `• Example: !eventreg @User Cooking false 7/25`\n"
-                    "  - `• BR Example: !eventreg @User Cooking true 1st 8/17`\n"
+                    "  - `Example: !eventreg @User Cooking false 7/25`\n"
+                    "  - `BR Example: !eventreg @User Cooking true 1st 8/17`\n"
                     "- **!bulkreg** - Same format as !eventreg minus br logic\n"
-                    "  - `• Example: !eventreg @User1 @User2.. Cooking false 7/25`\n"
+                    "  - `Example: !eventreg @User1 @User2.. Cooking false 7/25`\n"
                     "- **!editreg** - Edit an entry for an event of a given user\n"
-                    "  - `• Example: !editreg @User Cooking 5/6 => Cooking 5/6/2024`\n"
+                    "  - `Example: !editreg @User Cooking 5/6 => Cooking 5/6/2024`\n"
                     "- **!removereg** - Remove a specific entry rather than the most recent\n"
-                    "  - `• Example: !regremove \"Cooking\" \"8/20/2025\" @User`\n"
+                    "  - `Example: !regremove \"Cooking\" \"8/20/2025\" @User`\n"
                     "- **!clearall [@user]** - Clear all stats for a user\n"
                     "- **!clearrec [@user]** - Clear most recent stat for a user\n"
                     "- **!clone [@user1] [@user2]** - Clone event registries from one user to another\n"
