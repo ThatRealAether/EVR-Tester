@@ -57,7 +57,7 @@ GAME_DATA = {
         "art contest": "## __Art Contest__\n"
                 "You and everyone else present must draw whatever you want! (following rules ofc). There are no stakes when this game is being played, as it is usually the entire event itself. Your art will be presented to the host and it will be ranked as the following (placement/total). Multiple factors are taken into account, like presentation, story, and visuals. Have fun and relax!",
         "build battle": "## __Build Battle__\n"
-                "Your goal is to build a base during the day, then during the night you will be attacked by monsters, you must fight them off so your base does not get destroyed. This will cycle until the fourth morning so you can repair damages. The ones with the most destroyed bases on the morning of day 3 are eliminated. If your base is completely destroyed before the final day, you are killed prematurely before day 4. On the third night, there is a massive monster that shows up.",
+                "Your goal is to build a base during the day, then during the night you will be attacked by monsters, you must fight them off so your base does not get destroyed. This will cycle until the fourth morning so you can repair damages. The ones with the most destroyed bases on the morning of day 4 are eliminated. If your base is completely destroyed before the final day, you are killed prematurely before day 4. On the third night, there is a massive monster that shows up.",
         "cupcake chase": "## __Cupcake Chase__\n"
                 "Your goal is to chase down a cupcake that taunts you while you do so, the person that catches it gains points, this is repeated multiple times. The one with the lowest amount of points dies.",
     },
