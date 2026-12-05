@@ -17,7 +17,8 @@ class Secret(commands.Cog):
             "**!omegaflowey**\n"
             "**!imstrong**\n"
             "**!rannum**\n"
-            "**!theycallme**"
+            "**!theycallme**\n"
+            "**!evilfuckingbabies"
         )
         await ctx.send(commands_list)
 
@@ -56,6 +57,10 @@ class Secret(commands.Cog):
     @commands.command()
     async def killaether(self, ctx):
         await ctx.send("i agree")
+
+    @commands.command()
+    async def evilfuckingbabies(self, ctx):
+        await ctx.send("GOO GOO, GAA GAA)
 
     @commands.command()
     async def omegaflowey(self, ctx):
