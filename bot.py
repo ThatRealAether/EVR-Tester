@@ -948,7 +948,7 @@ class DiscordBot(commands.Bot):
 
     async def on_ready(self):
         self.logger.info(f"Logged in as {self.user} (ID: {self.user.id})")
-        await self.change_presence(activity=discord.Activity(type=discord.ActivityType.watching, name="over Establishment Minigames"))
+        await self.change_presence(activity=discord.Activity(type=discord.ActivityType.watching, name="Tracking wins for members of The Zenith"))
         self.logger.info("Bot is ready!")
 
     async def on_command_error(self, ctx, error):
