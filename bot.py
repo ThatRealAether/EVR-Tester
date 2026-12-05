@@ -29,7 +29,7 @@ def keep_alive():
 GAME_DATA = {
     "Horror": {
         "pizzeria survival": "## __Pizzeria Survival__\n"
-                "Pizzeria Survival revolves around you surviving against a plethora of different monsters roaming around a pizzeria. Different monsters do different things so make sure to pay attention when they are explained.",
+                "Pizzeria Survival revolves around you surviving against a plethora of different monsters roaming around a pizzeria. Different monsters do different things so make sure to pay attention when they are explained. (This is the original unchanged version)",
         "hide and seek": "## __Hide and Seek__\n"
                 "In hide and seek a monster roams around the area, your goal is to not get spotted to move on to the next round, or win. If you are spotted once you are most likely guaranteed to die.",
         "ghost hunting": "## __Ghost Hunting__\n"
@@ -797,7 +797,7 @@ class EventCog(commands.Cog):
             cat = categories[page_index]
             games = GAME_DATA[cat]
             embed = discord.Embed(
-                title=f"EM Game Index: {cat}",
+                title=f"Zenith Game Index: {cat}",
                 description="\n".join(f"• {name.title()}" for name in games.keys()),
                 color=discord.Color.dark_teal()
             )
