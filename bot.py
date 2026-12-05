@@ -279,14 +279,15 @@ class EventCog(commands.Cog):
     async def geninfo(self, ctx):
         credit_text = (
             "# __General Info__\n"
+            "[Host Profile](https://vrchat.com/home/user/usr_5672c95c-9cb8-44d2-8f6b-c254c9ff0032)\n"
+            "-# This is the vrchat link for the host, friend them to join events.\n\n"
+            "[Establishment Minigames](https://vrchat.com/home/group/grp_8b044c2f-ce0f-4749-9c0d-05e38918b03c)\n"
+            "-# This is the VRChat group for The Zenith, join the group so you are able to join the events.\n\n"
+            "# __Legacy Info__\n"
             "[Full Establishment Survival Credits](https://docs.google.com/document/d/1KOF-V0HDE6PwnxB5CD_4hyK4OCy4nDYxvINBdF2GX1g/edit?usp=sharing)\n"
             "-# This is a google document listing all of the credits for Establishment Survival ranging from worlds, to music, to helpers\n\n"
             "[Establishment Survival Clip Montage](https://youtu.be/1DBn-YMvkvw)\n"
             "-# This is a youtube video containing all of ES' best moments\n\n"
-            "[Host Profile](https://vrchat.com/home/user/usr_7d9512be-aa0d-458b-a189-d2301a27de3c)\n"
-            "-# This is the vrchat link for the host, friend them to join events\n\n"
-            "[Establishment Minigames](https://vrchat.com/home/group/grp_cee38e10-d374-4ace-bbdd-d04b6b817b39)\n"
-            "-# This is the VRChat group for Establishment Minigames, join the group so you can join certain gamemodes!"
         )
         await ctx.send(credit_text, suppress_embeds=True)
 
