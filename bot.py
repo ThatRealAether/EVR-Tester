@@ -646,6 +646,10 @@ class EventCog(commands.Cog):
             if remaining > 0:
                 display_events += f"\n+{remaining} more..."
 
+            embed = discord.Embed(
+                title=f"📊 Stats for {player.display_name}",
+                color=discord.Color.dark_teal()
+            )
             embed.add_field(name="Wins", value=str(data['wins']), inline=False)
             embed.add_field(name="Battle Royal Placements", value=placements, inline=False)
             embed.add_field(name="Events", value=display_events if display_events else "None", inline=False)
