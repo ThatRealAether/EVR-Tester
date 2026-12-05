@@ -3,6 +3,8 @@ from discord import ui
 from flask import Flask
 from threading import Thread
 from discord.ext import commands
+from dotenv import load_dotenv
+load_dotenv()
 import os
 import logging
 import asyncio
