@@ -984,7 +984,7 @@ async def main():
     pool = await asyncpg.create_pool(DATABASE_URL)
     bot = DiscordBot(pool)
 
-    extensions = ["secret", "slash_commands"]
+    extensions = ["secret"]
     for ext in extensions:
         try:
             await bot.load_extension(ext)
