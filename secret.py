@@ -64,8 +64,8 @@ class Secret(commands.Cog):
         await ctx.send(file=discord.File("BABIES.mp4"))
 
     @commands.command()
-        async def itstime(self, ctx):
-            await ctx.send(file=discord.File("hollyjolly.mp4"))
+    async def itstime(self, ctx):
+        await ctx.send(file=discord.File("hollyjolly.mp4"))
 
     @commands.command()
     async def omegaflowey(self, ctx):
