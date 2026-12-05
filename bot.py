@@ -37,7 +37,7 @@ GAME_DATA = {
         "liminality": "## __Liminality__\n"
                 "You and everyone else present is thrown into a liminal space with a monster lurking around the premises, try to stay quiet and low to the ground, other instructions are given by the bot that roams those halls.",
         "night forest": "## __Night Forest__\n"
-                "You and a bunch of your peers decided to go wandering into a remote forest. There is an eldritch monster waiting for you in those woods. Stay alive as long as you can and pray it doesnt find you.",
+                "You and a bunch of your peers decided to go wandering into a remote forest. There is an eldritch monster waiting for you in those woods. Stay alive as long as you can and pray it doesn't find you.",
         "nightwatch": "## __Nightwatch__\n"
                 "No descriptor is provided, you must make it to nightwatch yourself to find out.",
         "funhouse": "## __Funhouse__\n"
@@ -45,7 +45,7 @@ GAME_DATA = {
     },
     "Free For All": {
         "troll on the bridge": "## __Troll on the Bridge__\n"
-                "You and your peers are at the start of a bridge trying to cross it to get into a facility. But, something named *Helper Bot* is blocking your path, one by one you must go up andn convince him to pass, succeed, and you make it through, fail, and you are killed. **DO NOT USE WINS AS AN ARGUEMENT TO GET INSIDE, THINK OF IT AS GETTING INTO CHARACTER**.",
+                "You and your peers are at the start of a bridge trying to cross it to get into a facility. But, something named *Helper Bot* is blocking your path, one by one you must go up and convince him to pass, succeed, and you make it through, fail, and you are killed. **DO NOT USE WINS AS AN ARGUEMENT TO GET INSIDE, THINK OF IT AS GETTING INTO CHARACTER**.",
         "property listing": "## __Property Listing__\n"
                 "The opposite of questionnaire, you will be given a prompt and then you and your peers must come up with descriptors for said prompt. The more niche it is, the more points you get. But if you have to *really* stretch it to make it work, you get less points. capping out at 20. The person with the least points at the end of each round dies.",
         # "city rushdown": "## __City Rushdown (Currently not in play)__\n"
@@ -77,7 +77,7 @@ GAME_DATA = {
     },
     "Prebuilts": {
         "find luigi": "## __Find Luigi__\n"
-            "Your goal is to find luigi like the mario kart ds minigame. Thats it.",
+            "Your goal is to find luigi like the mario kart ds minigame. That's it.",
         "spy check": "## __Spy Check__\n"
                 "A group of 6 at a time is brought up to a stand where everyone has to answer questions, the spy does not get to know the question. After a certain amount of rounds if the spy is not found then the spy wins. If the spy is found, the spy dies, if the spy is not found, they get to sit out, and a random innocent dies.",
         "xcross": "## __Xcross__\n"
@@ -87,6 +87,7 @@ GAME_DATA = {
         "crates": "## __Crates__\n"
                 "You and everyone present are put on a double layered bed of crates, every crate you walk on crumbles from beneath you, try to stay alive as long as you can.",
     }
+}
 
 EVENT_ALIASES = {
     "Pizzeria Survival": ["Pizzeria Survival Hard", "Pizzeria Survival Normal", "Pizzeria Survival Easy", "Twisted Pizzeria"],
