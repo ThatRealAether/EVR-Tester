@@ -286,7 +286,7 @@ class EventCog(commands.Cog):
             "# __General Info__\n"
             "[Host Profile](https://vrchat.com/home/user/usr_5672c95c-9cb8-44d2-8f6b-c254c9ff0032)\n"
             "-# This is the vrchat link for the host, friend them to join events.\n\n"
-            "[Establishment Minigames](https://vrchat.com/home/group/grp_8b044c2f-ce0f-4749-9c0d-05e38918b03c)\n"
+            "[The Zenith](https://vrchat.com/home/group/grp_8b044c2f-ce0f-4749-9c0d-05e38918b03c)\n"
             "-# This is the VRChat group for The Zenith, join the group so you are able to join the events.\n\n"
             "# __Legacy Info__\n"
             "[Full Establishment Survival Credits](https://docs.google.com/document/d/1KOF-V0HDE6PwnxB5CD_4hyK4OCy4nDYxvINBdF2GX1g/edit?usp=sharing)\n"
