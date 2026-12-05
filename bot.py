@@ -146,15 +146,18 @@ class EventCog(commands.Cog):
                 ("Dev Commands", (
                     "**REQUIRES ADMIN PERMISSIONS TO USE**\n"
                     "- **!eventreg** - Log an event\n"
+                    " `• Example: !eventreg @User Cooking false 7/25`\n"
+                    " `• BR Example: !eventreg @User Cooking true 1st 8/17`\n"
                     "- **!bulkreg** - Same format as !eventreg minus br logic\n"
-                    " `• Example: !eventreg @User Cooking false 7/25`\n"
-                    " `• Example: !eventreg @User PVP true 1st 7/25`\n"
+                    " `• Example: !eventreg @User(s) Cooking false 7/25`\n"
                     "- **!editreg** - Edit an entry for an event of a given user\n"
                     " `• Example: !editreg @User Cooking 5/6 => Cooking 5/6/2024`\n"
                     "- **!removereg** - Remove a specific entry rather than the most recent\n"
                     " `• Example: !regremove \"Cooking\" \"8/20/2025\" @User`\n"
-                    "- **!clearall [@user]** — Clear all stats for a user\n"
-                    "- **!clearrec [@user]** — Clear most recent stat for a user"
+                    "- **!clearall [@user]** - Clear all stats for a user\n"
+                    "- **!clearrec [@user]** - Clear most recent stat for a user\n"
+                    "- **!clone [@user1] [@user2]** - Clone event registries from one user to another\n"
+                    
                 )),
                 ("Secret Commands", (
                     "# __Secret Commands__\n"
@@ -164,7 +167,7 @@ class EventCog(commands.Cog):
                     "**!omegaflowey**\n"
                     "**!imstrong**\n"
                     "**!rannum**\n"
-                    "**!superman** - YOU WILL GET TIMED OUT FOR A VERY LONG TIME"
+                    "**!superman** - you will die. do not use this."
                 ))
             ]
             self.update_buttons()
@@ -358,8 +361,8 @@ class EventCog(commands.Cog):
     async def regremove(self, ctx, event_name: str, date: str, player: discord.Member = None):
         """
         Remove a specific event entry for a user.
-        Usage: !regremove "Pizzeria Survival" 7/31/2025
-        Optionally: !regremove "Pizzeria Survival" 7/31/2025 @user
+        Usage: !regremove "Pizzeria Survival" 7/31/2025 @user
+        Optionally: !regremove "Pizzeria Survival" 7/31/2025
         """
         user = player or ctx.author
         uid = str(user.id)
