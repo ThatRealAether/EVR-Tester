@@ -286,6 +286,12 @@ class EventCog(commands.Cog):
         embed = await view.get_embed()
         await ctx.send(embed=embed, view=view)
 
+    @commands.has_permissions(administrator=True)
+    async def sync(self, ctx):
+        self.bot.tree.copy_global_to(guild=ctx.guild)
+        synced = await self.bot.tree.sync(guild=ctx.guild)
+        await ctx.send(f"✅ Synced **{len(synced)}** slash command(s) to this server!")
+
     @commands.hybrid_command(description="View all of the important info for the vrchat events! Also includes some legacy info.")
     async def geninfo(self, ctx):
         credit_text = (
