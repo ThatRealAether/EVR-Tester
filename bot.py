@@ -172,7 +172,7 @@ class EventCog(commands.Cog):
                     "  - `Example: !eventreg @User Cooking false 7/25`\n"
                     "  - `BR Example: !eventreg @User Cooking true 1st 8/17`\n"
                     "- **!bulkreg** - Same format as !eventreg minus br logic\n"
-                    "  - `Example: !eventreg @User1 @User2.. Cooking false 7/25`\n"
+                    "  - `Example: !eventreg @User1 @User2.. Cooking 7/25`\n"
                     "- **!editreg** - Edit an entry for an event of a given user\n"
                     "  - `Example: !editreg @User Cooking 5/6 => Cooking 5/6/2024`\n"
                     "- **!removereg** - Remove a specific entry rather than the most recent\n"
