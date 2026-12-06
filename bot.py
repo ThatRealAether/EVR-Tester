@@ -213,12 +213,16 @@ class EventCog(commands.Cog):
 
         @ui.button(label="Previous", style=discord.ButtonStyle.blurple)
         async def prev_button(self, interaction: discord.Interaction, button: ui.Button):
+            if interaction.user != self.ctx.author:
+                    return await interaction.response.send_message("This isn’t your session!", ephemeral=True)
             self.page = (self.page - 1) % len(self.pages)
             embed = await self.get_embed()
             await interaction.response.edit_message(embed=embed, view=self)
 
         @ui.button(label="Next", style=discord.ButtonStyle.blurple)
         async def next_button(self, interaction: discord.Interaction, button: ui.Button):
+            if interaction.user != self.ctx.author:
+                    return await interaction.response.send_message("This isn’t your session!", ephemeral=True)
             self.page = (self.page + 1) % len(self.pages)
             embed = await self.get_embed()
             await interaction.response.edit_message(embed=embed, view=self)
@@ -472,9 +476,10 @@ class EventCog(commands.Cog):
     @commands.has_permissions(administrator=True)
     async def setwins(self, ctx, member: discord.Member, new_wins: int):
         """Overwrite a user's normal wins"""
+        uid = str(member.id)
         row = await self.pool.fetchrow(
             "SELECT wins FROM stats WHERE user_id = $1",
-            member.id
+            uid
         )
         old_wins = row["wins"] if row else 0
 
@@ -512,8 +517,13 @@ class EventCog(commands.Cog):
                 return
 
         await self.pool.execute(
-            "UPDATE stats SET wins = $1 WHERE user_id = $2",
-            new_wins, member.id
+            """
+            INSERT INTO stats (user_id, wins)
+            VALUES ($1, $2)
+            ON CONFLICT (user_id) DO UPDATE
+            SET wins = EXCLUDED.wins
+            """,
+            uid, new_wins
         )
         await ctx.send(f"✅ Set {member.display_name}'s wins to {new_wins}.")
 
@@ -671,6 +681,8 @@ class EventCog(commands.Cog):
 
                 @ui.button(label="Previous", style=discord.ButtonStyle.blurple)
                 async def prev_button(self, interaction: discord.Interaction, button: ui.Button):
+                    if interaction.user != self.ctx.author:
+                        return await interaction.response.send_message("This isn’t your session!", ephemeral=True)
                     if self.page > 1:
                         self.page -= 1
                         self.prev_button.disabled = self.page == 1
@@ -680,6 +692,8 @@ class EventCog(commands.Cog):
 
                 @ui.button(label="Next", style=discord.ButtonStyle.blurple)
                 async def next_button(self, interaction: discord.Interaction, button: ui.Button):
+                    if interaction.user != self.ctx.author:
+                        return await interaction.response.send_message("This isn’t your session!", ephemeral=True)
                     if self.page < max_page:
                         self.page += 1
                         self.next_button.disabled = self.page == max_page
@@ -981,6 +995,8 @@ class EventCog(commands.Cog):
 
             @ui.button(label="Previous", style=discord.ButtonStyle.blurple)
             async def prev_button(self, interaction: discord.Interaction, button: ui.Button):
+                if interaction.user != self.ctx.author:
+                    return await interaction.response.send_message("This isn’t your session!", ephemeral=True)
                 if self.page > 1:
                     self.page -= 1
                     self.prev_button.disabled = self.page == 1
@@ -990,6 +1006,8 @@ class EventCog(commands.Cog):
 
             @ui.button(label="Next", style=discord.ButtonStyle.blurple)
             async def next_button(self, interaction: discord.Interaction, button: ui.Button):
+                if interaction.user != self.ctx.author:
+                    return await interaction.response.send_message("This isn’t your session!", ephemeral=True)
                 if self.page < self.max_page:
                     self.page += 1
                     self.next_button.disabled = self.page == self.max_page
@@ -1016,18 +1034,18 @@ class DiscordBot(commands.Bot):
 
     async def on_ready(self):
         self.logger.info(f"Logged in as {self.user} (ID: {self.user.id})")
-        await self.change_presence(activity=discord.Activity(type=discord.ActivityType.watching, name="Tracking wins for members of The Zenith"))
-        self.logger.info("Bot is ready!")
+        await self.change_presence(activity=discord.Activity(type=discord.ActivityType.watching, name="Tracking for The Zenith"))
+        self.logger.info("Bot is alive!")
 
     async def on_command_error(self, ctx, error):
         if isinstance(error, commands.CommandNotFound):
             await ctx.send(f"What in the world is {ctx.invoked_with}. Maybe read !list sometime")
         elif isinstance(error, commands.MissingRequiredArgument):
-            await ctx.send(f"❌ Missing argument {error.param.name}. Use !list {ctx.command} for help.")
+            await ctx.send(f"❌ Missing argument {error.param.name}. Use !list to see what {ctx.command} can do.")
         elif isinstance(error, commands.BadArgument):
-            await ctx.send(f"❌ Invalid argument. Use !list {ctx.command} for help.")
+            await ctx.send(f"❌ Invalid argument. Use !list to see what {ctx.command} accepts.")
         elif isinstance(error, commands.CommandOnCooldown):
-            await ctx.send(f"⏰ Command cooldown: try again in {error.retry_after:.1f}s.")
+            await ctx.send(f"❌ Command cooldown: try again in {error.retry_after:.1f}s.")
         else:
             self.logger.error(f"Error in command {ctx.command}: {error}")
             await ctx.send(f"Error: {error}")
