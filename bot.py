@@ -1047,7 +1047,7 @@ class DiscordBot(commands.Bot):
 
     async def setup_hook(self):
         await self.add_cog(EventCog(self, self.pool))
-        for ext in ["secret", "badges_cog"]:
+        for ext in ["secret", "badges"]:
             try:
                 await self.load_extension(ext)
                 print(f"Loaded extension: {ext}")
