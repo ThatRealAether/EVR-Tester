@@ -331,7 +331,7 @@ class EventCog(commands.Cog):
 
     @commands.command()
     @commands.has_permissions(administrator=True)
-    async def toggletester(self, ctx, player: discord.member):
+    async def toggletester(self, ctx, player: discord.User):
         uid = str(player.id)
         async with self.pool.acquire() as conn:
             row = await con.fetchrow("SELECT is_tester FROM stats WHERE user_id = $1", uid)
