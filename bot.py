@@ -291,8 +291,7 @@ class EventCog(commands.Cog):
     async def sync(self, ctx):
         self.bot.tree.clear_commands(guild=ctx.guild)
         await self.bot.tree.sync(guild=ctx.guild)
-        synced = await self.bot.tree.sync()
-        await ctx.send(f"✅ Cleared server duplicates and synced **{len(synced)}** global slash command(s)!")
+        await ctx.send("✅ Cleared duplicate slash commands! Press `Ctrl + R` in Discord.")
 
     @commands.hybrid_command(description="View all of the important info for the vrchat events! Also includes some legacy info.")
     async def geninfo(self, ctx):
