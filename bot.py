@@ -289,9 +289,10 @@ class EventCog(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def sync(self, ctx):
-        self.bot.tree.copy_global_to(guild=ctx.guild)
-        synced = await self.bot.tree.sync(guild=ctx.guild)
-        await ctx.send(f"✅ Synced **{len(synced)}** slash command(s) to this server!")
+        self.bot.tree.clear_commands(guild=ctx.guild)
+        await self.bot.tree.sync(guild=ctx.guild)
+        synced = await self.bot.tree.sync()
+        await ctx.send(f"✅ Cleared server duplicates and synced **{len(synced)}** global slash command(s)!")
 
     @commands.hybrid_command(description="View all of the important info for the vrchat events! Also includes some legacy info.")
     async def geninfo(self, ctx):
@@ -362,7 +363,7 @@ class EventCog(commands.Cog):
         await ctx.send(f"✅ Successfully {state} **{player.display_name}**.")
 
     
-    @commands.command()
+    @commands.hybrid_command(description="See the total amount of unique events they've won alongside their most commonly won events!")
     async def variety(self, ctx, member: discord.Member = None):
         """Show variety breakdown for a specific user."""
         member = member or ctx.author
@@ -617,7 +618,7 @@ class EventCog(commands.Cog):
         await self.save_user_stats(uid, stats['wins'], stats['br_placements'], stats['events'], marathon_wins)
         await ctx.send(f"Set Marathon Wins for {player.display_name} to {marathon_wins}.")
 
-    @commands.command()
+    @commands.hybrid_command(description="See every single event logged under a user")
     async def allevents(self, ctx, player: discord.Member):
         uid = str(player.id)
         data = await self.get_user_stats(uid)
@@ -638,7 +639,7 @@ class EventCog(commands.Cog):
         )
         await ctx.send(embed=embed)
 
-    @commands.command()
+    @commands.hybrid_command(description="See the stat leaderboard to see who is on top, or type in a user to see their specific stats")
     async def stats(self, ctx, player: discord.Member = None):
 
         if player is None:
@@ -877,7 +878,7 @@ class EventCog(commands.Cog):
             f"event: {removed_event or 'N/A'}, placement: {removed_placement or 'N/A'}."
         )
 
-    @commands.command()
+    @commands.hybrid_command(description="See every single gamemode that exists under The Zenith")
     async def index(self, ctx):
         
         categories = list(GAME_DATA.keys())
