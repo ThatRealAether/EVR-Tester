@@ -1080,6 +1080,7 @@ async def main():
         except Exception as e:
             print(f"Failed to load extension {ext}: {e}")
 
+    await bot.tree.sync()
     await bot.start(TOKEN)
 
 if __name__ == "__main__":
