@@ -958,8 +958,9 @@ class EventCog(commands.Cog):
         max_page = (len(matched_entries) - 1) // per_page + 1
 
         class SearchView(ui.View):
-            def __init__(self):
+            def __init__(self, ctx):
                 super().__init__(timeout=180)
+                self.ctx = ctx
                 self.page = 1
                 self.per_page = per_page
                 self.max_page = max_page
@@ -1015,7 +1016,7 @@ class EventCog(commands.Cog):
                     embed = await self.update_embed()
                     await interaction.response.edit_message(embed=embed, view=self)
 
-        view = SearchView()
+        view = SearchView(ctx)
         embed = await view.update_embed()
         await ctx.send(embed=embed, view=view)
 
