@@ -115,7 +115,7 @@ class GameModal(discord.ui.Modal, title="Look up a Game"):
         if found:
             category, desc = found
             embed = discord.Embed(
-                title=f"EM Game Index: {name.title()}",
+                title=f"Zenith Game Index: {name.title()}",
                 description=desc,
                 color=discord.Color.dark_teal()
             )
