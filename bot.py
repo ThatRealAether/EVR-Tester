@@ -286,7 +286,7 @@ class EventCog(commands.Cog):
         embed = await view.get_embed()
         await ctx.send(embed=embed, view=view)
 
-    @commands.command()
+    @commands.hybrid_command(description="View all of the important info for the vrchat events! Also includes some legacy info.")
     async def geninfo(self, ctx):
         credit_text = (
             "# __General Info__\n"
