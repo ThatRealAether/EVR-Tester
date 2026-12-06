@@ -334,7 +334,7 @@ class EventCog(commands.Cog):
     async def toggletester(self, ctx, player: discord.User):
         uid = str(player.id)
         async with self.pool.acquire() as conn:
-            row = await con.fetchrow("SELECT is_tester FROM stats WHERE user_id = $1", uid)
+            row = await conn.fetchrow("SELECT is_tester FROM stats WHERE user_id = $1", uid)
             new_status = not (row["is_tester"] if row and row ["is_tester"] is not None else False)
             await conn.execute(
                 """
