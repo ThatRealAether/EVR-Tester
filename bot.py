@@ -1047,14 +1047,13 @@ class DiscordBot(commands.Bot):
 
     async def setup_hook(self):
         await self.add_cog(EventCog(self, self.pool))
-        for ext in ["secret"]:
+        for ext in ["secret", "badges_cog"]:
             try:
                 await self.load_extension(ext)
                 print(f"Loaded extension: {ext}")
             except Exception as e:
                 print(f"Failed to load extension {ext}: {e}")
-        await self.tree.sync()
-        self.logger.info("Cogs loaded and slash commands synced.")
+        self.logger.info("Cogs loaded.")
 
     async def on_ready(self):
         self.logger.info(f"Logged in as {self.user} (ID: {self.user.id})")
