@@ -348,26 +348,6 @@ class EventCog(commands.Cog):
 
         await self.save_user_stats(uid, wins, br_placements, events, marathon_wins)
 
-    @commands.command()
-    @commands.has_permissions(administrator=True)
-    async def toggletester(self, ctx, player: discord.User):
-        uid = str(player.id)
-        async with self.pool.acquire() as conn:
-            row = await conn.fetchrow("SELECT is_tester FROM stats WHERE user_id = $1", uid)
-            new_status = not (row["is_tester"] if row and row ["is_tester"] is not None else False)
-            await conn.execute(
-                """
-                INSERT INTO stats (user_id, is_tester)
-                VALUES ($1, $2)
-                ON CONFLICT (user_id) DO UPDATE
-                SET is_tester = EXCLUDED.is_tester
-                """,
-                uid, new_status
-            )
-
-        state = "added `[🔧]` to" if new_status else "removed `[🔧]` from"
-        await ctx.send(f"✅ Successfully {state} **{player.display_name}**.")
-
     
     @commands.hybrid_command(description="See the total amount of unique events they've won alongside their most commonly won events!")
     async def variety(self, ctx, member: discord.Member = None):
