@@ -934,8 +934,9 @@ class EventCog(commands.Cog):
         view = IndexView(ctx, message)
         await view.update_embed(None)
 
-    @commands.command()
+    @commands.hybrid_command(description="Search event winners by game name")
     async def search(self, ctx, *, game_name: str):
+        await ctx.defer()
         game_name_lower = game_name.lower()
         async with self.pool.acquire() as conn:
             rows = await conn.fetch("SELECT user_id, events FROM stats")
@@ -1032,7 +1033,14 @@ class DiscordBot(commands.Bot):
 
     async def setup_hook(self):
         await self.add_cog(EventCog(self, self.pool))
-        self.logger.info("Cogs loaded.")
+        for ext in ["secret"]:
+            try:
+                await self.load_extension(ext)
+                print(f"Loaded extension: {ext}")
+            except Exception as e:
+                print(f"Failed to load extension {ext}: {e}")
+        await self.tree.sync()
+        self.logger.info("Cogs loaded and slash commands synced.")
 
     async def on_ready(self):
         self.logger.info(f"Logged in as {self.user} (ID: {self.user.id})")
@@ -1071,16 +1079,6 @@ async def main():
 
     pool = await asyncpg.create_pool(DATABASE_URL)
     bot = DiscordBot(pool)
-
-    extensions = ["secret"]
-    for ext in extensions:
-        try:
-            await bot.load_extension(ext)
-            print(f"Loaded extension: {ext}")
-        except Exception as e:
-            print(f"Failed to load extension {ext}: {e}")
-
-    await bot.tree.sync()
     await bot.start(TOKEN)
 
 if __name__ == "__main__":
