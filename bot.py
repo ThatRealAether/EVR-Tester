@@ -161,10 +161,10 @@ class EventCog(commands.Cog):
                     "- **!stats** - Displays the stats of all users\n"
                     "- **!stats [@user]** - Displays the stats of a specific user\n"
                     "- **!index** — Show list of game modes (reply with name to see description)\n"
-                    "- **!search <game name>** — Show winners of a specific game mode\n"
+                    "- **!search [game name]** — Show winners of a specific game mode\n"
                     "- **!variety [@user]** - Displays the amount of event wins they have, and their most commonly won events\n"
                     "- **!allevents [@user]** - Lists every event registered under a user\n"
-                    "- **!geninfo** - lists the credits and montage for Establishment Survival"
+                    "- **!geninfo** - lists the group and host links for hosting plus some legacy content."
                 )),
                 ("Dev Commands", (
                     "**REQUIRES HOST PERMISSIONS TO USE**\n"
@@ -407,7 +407,7 @@ class EventCog(commands.Cog):
 
         placements = [row["br_placements"] for row in rows]
 
-        await ctx.send(f"📊 Raw placements for {member.display_name}:\n```{placements}```")
+        await ctx.send(f"Raw placements for {member.display_name}:\n```{placements}```")
 
     @commands.command()
     @commands.has_permissions(administrator=True)
@@ -666,7 +666,7 @@ class EventCog(commands.Cog):
                         wins = data.get("wins", 0)
                         marathon = data.get("marathon_wins", 0)
                         extra = f" | Marathon Wins: **{marathon}**" if marathon > 0 else ""
-                        embed.description += f"**{idx}.** {mention}{tester_badge} — **{wins}** wins{extra}\n"
+                        embed.description += f"**{idx}.** {mention}{tester_badge}\n — **{wins}** wins{extra}\n\n"
                     return embed
 
                 @ui.button(label="Previous", style=discord.ButtonStyle.blurple)
