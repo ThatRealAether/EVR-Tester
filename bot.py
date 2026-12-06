@@ -289,9 +289,16 @@ class EventCog(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def sync(self, ctx):
-        self.bot.tree.clear_commands(guild=ctx.guild)
-        await self.bot.tree.sync(guild=ctx.guild)
-        await ctx.send("✅ Cleared duplicate slash commands! Press `Ctrl + R` in Discord.")
+        existing = await self.bot.tree.fetch_commands()
+        existing_names = {cmd.name for cmd in existing}
+        local_commands = self.bot.tree.get_commands()
+        new_commands = [cmd.name for cmd in local_commands if cmd.name not in existing_names]
+
+        if not new_commands:
+            return await ctx.send("✅ All slash commands are already synced—nothing new to add!")
+
+        await self.bot.tree.sync()
+        await ctx.send(f"✅ Added **{len(new_commands)}** new slash command(s): {', '.join(f'`/{name}`' for name in new_commands)}")
 
     @commands.hybrid_command(description="View all of the important info for the vrchat events! Also includes some legacy info.")
     async def geninfo(self, ctx):
