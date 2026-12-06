@@ -1,3 +1,4 @@
+import re
 import discord
 from discord import ui
 from discord.ext import commands
@@ -6,25 +7,83 @@ ACHIEVEMENTS = {
     "tester": {
         "name": "Tester",
         "badge": "[🔧]",
-        "description": "Be significant during the testing phase of The Zenith",
+        "description": "Helped test Zenith / Establishment Minigames.",
         "hidden": True,
-        "obtainable": False
+        "obtainable": False,
+        "color": 0x3498DB
     },
     "first_win": {
         "name": "First Victory",
         "badge": "[🏆]",
         "description": "Win your first event.",
         "hidden": False,
-        "obtainable": True
+        "obtainable": True,
+        "color": 0xF1C40F
     },
     "commonfolk": {
         "name": "Commonfolk",
         "badge": "[🧑‍🦲]",
         "description": "Consistently attend events for a stretched period of time.",
         "hidden": False,
-        "obtainable": True
+        "obtainable": True,
+        "color": 0x95A5A6
     }
 }
+
+ALL_BADGE_PREFIXES = [info["badge"] for info in ACHIEVEMENTS.values()]
+ALL_BADGE_ROLE_NAMES = {f"Badge: {info['name']}" for info in ACHIEVEMENTS.values()}
+
+async def apply_badge_role_and_nick(member: discord.Member, chosen_key: str | None) -> str:
+    """Assign colored badge role and prepend badge to member's server nickname."""
+    guild = member.guild
+    notes = []
+
+    roles_to_remove = [r for r in member.roles if r.name in ALL_BADGE_ROLE_NAMES]
+    if roles_to_remove:
+        try:
+            await member.remove_roles(*roles_to_remove, reason="Badge updated")
+        except discord.Forbidden:
+            notes.append("⚠️ Missing permission to remove old badge roles.")
+
+    if chosen_key and chosen_key in ACHIEVEMENTS:
+        info = ACHIEVEMENTS[chosen_key]
+        role_name = f"Badge: {info['name']}"
+        role_color = discord.Color(info.get("color", 0x1ABC9C))
+        role = discord.utils.get(guild.roles, name=role_name)
+
+        try:
+            if role is None:
+                role = await guild.create_role(
+                    name=role_name,
+                    color=role_color,
+                    reason="Created achievement badge role"
+                )
+            elif role.color != role_color:
+                await role.edit(color=role_color)
+
+            await member.add_roles(role, reason="Equipped achievement badge")
+        except discord.Forbidden:
+            notes.append("⚠️ Move the bot's role higher in **Server Settings → Roles** to assign badge roles.")
+
+    base_name = member.display_name
+    for prefix in ALL_BADGE_PREFIXES:
+        if base_name.startswith(prefix):
+            base_name = base_name[len(prefix):].lstrip()
+            break
+
+    if chosen_key and chosen_key in ACHIEVEMENTS:
+        badge_str = ACHIEVEMENTS[chosen_key]["badge"]
+        new_nick = f"{badge_str} {base_name}"[:32]
+    else:
+        new_nick = base_name[:32] if base_name != member.name else None
+
+    try:
+        if member.display_name != (new_nick or member.name):
+            await member.edit(nick=new_nick, reason="Badge updated")
+    except discord.Forbidden:
+        notes.append("*(Nickname unchanged — Discord blocks bots from editing the Server Owner's nickname.)*")
+
+    return ("\n" + "\n".join(notes)) if notes else ""
 
 class AchievementsView(ui.View):
     def __init__(self, ctx, target_user: discord.User, unlocked: list[str]):
@@ -95,7 +154,7 @@ class AchievementsView(ui.View):
             description=header + "\n\n".join(lines),
             color=discord.Color.dark_teal()
         )
-        embed.set_footer(text=f"Page {self.page + 1}/{len(self.pages)} • Use /badges to equip unlocked badges")
+        embed.set_footer(text=f"Page {self.page + 1}/{len(self.pages)} • Use /badges or !badges to equip unlocked badges")
         return embed
 
     @ui.button(label="Previous", style=discord.ButtonStyle.blurple)
@@ -122,7 +181,7 @@ class BadgeSelect(ui.Select):
             discord.SelectOption(
                 label="None (Unequip Badge)",
                 value="none",
-                description="Hide your badge on the leaderboard and stats",
+                description="Hide your badge on the leaderboard, role, and nickname",
                 default=(current_badge is None)
             )
         ]
@@ -154,9 +213,11 @@ class BadgeSelect(ui.Select):
 
         choice = self.values[0]
         if choice == "none":
+            chosen_key = None
             new_badge = None
             msg = "✅ Unequipped your active badge."
         else:
+            chosen_key = choice
             info = ACHIEVEMENTS[choice]
             new_badge = info["badge"]
             msg = f"✅ Equipped **{info['badge']} {info['name']}**!"
@@ -167,7 +228,11 @@ class BadgeSelect(ui.Select):
                 new_badge, self.user_id
             )
 
-        await interaction.response.edit_message(content=msg, view=None)
+        extra_notes = ""
+        if isinstance(interaction.user, discord.Member):
+            extra_notes = await apply_badge_role_and_nick(interaction.user, chosen_key)
+
+        await interaction.response.edit_message(content=msg + extra_notes, embed=None, view=None)
 
 class BadgeMenuView(ui.View):
     def __init__(self, cog, user_id: str, unlocked: list[str], current_badge: str | None):
@@ -180,7 +245,6 @@ class BadgesCog(commands.Cog):
         self.pool = pool
 
     async def check_and_grant_auto_achievements(self, uid: str):
-        """Automatically unlock stat-based achievements for a user."""
         async with self.pool.acquire() as conn:
             row = await conn.fetchrow(
                 "SELECT wins, unlocked_badges FROM stats WHERE user_id = $1",
@@ -243,7 +307,7 @@ class BadgesCog(commands.Cog):
 
         embed = discord.Embed(
             title=f"🏷️ Equip a Badge — {ctx.author.display_name}",
-            description=f"**Currently Equipped:** {current_badge or 'None'}\nSelect a badge from the dropdown below to display next to your name.",
+            description=f"**Currently Equipped:** {current_badge or 'None'}\nSelect a badge from the dropdown below to update your stats, role color, and nickname.",
             color=discord.Color.dark_teal()
         )
         view = BadgeMenuView(self, uid, unlocked, current_badge)
@@ -288,14 +352,13 @@ class BadgesCog(commands.Cog):
                 f"**ACHIEVEMENT:** {matched_info['name']}\n\n"
                 f"**DESCRIPTION:** {matched_info['description']}"
             ),
-            color=discord.Color.dark_teal()
+            color=discord.Color(matched_info.get("color", 0x1ABC9C))
         )
         await ctx.send(embed=embed)
 
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def giveachievement(self, ctx, player: discord.User, achievement_id: str):
-        """Manually grant an achievement (e.g., !giveachievement @User tester)"""
         key = achievement_id.lower()
         if key not in ACHIEVEMENTS:
             valid = ", ".join(f"`{k}`" for k in ACHIEVEMENTS.keys())
@@ -326,7 +389,6 @@ class BadgesCog(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def revokeachievement(self, ctx, player: discord.User, achievement_id: str):
-        """Remove an achievement from a user and unequip its badge if active"""
         key = achievement_id.lower()
         if key not in ACHIEVEMENTS:
             valid = ", ".join(f"`{k}`" for k in ACHIEVEMENTS.keys())
@@ -343,7 +405,8 @@ class BadgesCog(commands.Cog):
 
             unlocked = [k for k in row["unlocked_badges"] if k != key]
             active_badge = row["active_badge"]
-            if active_badge == ACHIEVEMENTS[key]["badge"]:
+            was_equipped = (active_badge == ACHIEVEMENTS[key]["badge"])
+            if was_equipped:
                 active_badge = None
 
             await conn.execute(
@@ -351,8 +414,11 @@ class BadgesCog(commands.Cog):
                 unlocked, active_badge, uid
             )
 
+        member = ctx.guild.get_member(player.id) if ctx.guild else None
+        if was_equipped and member:
+            await apply_badge_role_and_nick(member, None)
+
         info = ACHIEVEMENTS[key]
         await ctx.send(f"✅ Revoked **{info['badge']} {info['name']}** from **{player.display_name}**.")
 
 async def setup(bot):
-    await bot.add_cog(BadgesCog(bot, bot.pool))
