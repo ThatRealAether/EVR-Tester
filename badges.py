@@ -422,3 +422,4 @@ class BadgesCog(commands.Cog):
         await ctx.send(f"✅ Revoked **{info['badge']} {info['name']}** from **{player.display_name}**.")
 
 async def setup(bot):
+    await bot.add_cog(BadgesCog(bot, bot.pool))
