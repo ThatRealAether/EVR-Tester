@@ -7,22 +7,24 @@ ACHIEVEMENTS = {
         "name": "Tester",
         "badge": "[🔧]",
         "description": "Helped test Zenith / Establishment Minigames.",
-        "hidden": True
+        "hidden": True,
+        "obtainable": False
     },
     "first_win": {
         "name": "First Victory",
         "badge": "[🏆]",
         "description": "Win your first event.",
-        "hidden": False
+        "hidden": False,
+        "obtainable": True
     },
     "commonfolk": {
         "name": "Commonfolk",
         "badge": "[🧑‍🦲]",
         "description": "Consistently attend events for a stretched period of time.",
-        "hidden": False
+        "hidden": False,
+        "obtainable": True
     }
 }
-
 
 class AchievementsView(ui.View):
     def __init__(self, ctx, target_user: discord.User, unlocked: list[str]):
@@ -34,6 +36,10 @@ class AchievementsView(ui.View):
         valid_unlocked = [k for k in unlocked if k in ACHIEVEMENTS]
         public_keys = [k for k, v in ACHIEVEMENTS.items() if not v.get("hidden", False)]
         unlocked_hidden = [k for k in valid_unlocked if ACHIEVEMENTS[k].get("hidden", False)]
+        locked_hidden_count = sum(
+            1 for k, v in ACHIEVEMENTS.items()
+            if v.get("hidden", False) and k not in valid_unlocked
+        )
 
         self.earned_count = len(valid_unlocked)
         self.total_count = len(public_keys) + len(unlocked_hidden)
@@ -52,17 +58,24 @@ class AchievementsView(ui.View):
                 lines = []
                 for key in chunk:
                     info = ACHIEVEMENTS[key]
-                    secret_tag = " *(Hidden)*" if info.get("hidden") else ""
-                    lines.append(f"✅ **{info['badge']} {info['name']}**{secret_tag}\n*{info['description']}*")
+                    lines.append(f"✅ **{info['badge']} {info['name']}**\n*{info['description']}*")
                 self.pages.append(("Unlocked Achievements", lines))
 
-        for i in range(0, len(locked_visible), per_page):
-            chunk = locked_visible[i:i + per_page]
-            lines = []
-            for key in chunk:
-                info = ACHIEVEMENTS[key]
-                lines.append(f"🔒 **{info['badge']} {info['name']}**\n*{info['description']}*")
-            self.pages.append(("Locked Achievements", lines))
+        if locked_visible:
+            for i in range(0, len(locked_visible), per_page):
+                chunk = locked_visible[i:i + per_page]
+                lines = []
+                for key in chunk:
+                    info = ACHIEVEMENTS[key]
+                    status_tag = "" if info.get("obtainable", True) else " *(Unobtainable)*"
+                    lines.append(f"🔒 **{info['badge']} {info['name']}**{status_tag}\n*{info['description']}*")
+                self.pages.append(("Locked Achievements", lines))
+        elif locked_hidden_count > 0:
+            self.pages.append(("Locked Achievements", []))
+
+        if locked_hidden_count > 0:
+            label = "hidden achievement" if locked_hidden_count == 1 else "hidden achievements"
+            self.pages[-1][1].append(f"*+ {locked_hidden_count} {label}*")
 
         self.update_buttons()
 
@@ -102,7 +115,6 @@ class AchievementsView(ui.View):
             self.page += 1
             self.update_buttons()
             await interaction.response.edit_message(embed=self.build_embed(), view=self)
-
 
 class BadgeSelect(ui.Select):
     def __init__(self, cog, user_id: str, unlocked: list[str], current_badge: str | None):
@@ -157,12 +169,10 @@ class BadgeSelect(ui.Select):
 
         await interaction.response.edit_message(content=msg, view=None)
 
-
 class BadgeMenuView(ui.View):
     def __init__(self, cog, user_id: str, unlocked: list[str], current_badge: str | None):
         super().__init__(timeout=120)
         self.add_item(BadgeSelect(cog, user_id, unlocked, current_badge))
-
 
 class BadgesCog(commands.Cog):
     def __init__(self, bot, pool):
@@ -183,7 +193,7 @@ class BadgesCog(commands.Cog):
             wins = row["wins"] or 0
             newly_unlocked = []
 
-            if wins >= 1 and "first_win" not in unlocked:
+            if wins >= 1 and "first_win" not in unlocked and ACHIEVEMENTS["first_win"].get("obtainable", True):
                 unlocked.append("first_win")
                 newly_unlocked.append("first_win")
 
@@ -238,6 +248,49 @@ class BadgesCog(commands.Cog):
         )
         view = BadgeMenuView(self, uid, unlocked, current_badge)
         await ctx.send(embed=embed, view=view)
+
+    @commands.hybrid_command(description="View details about a specific badge")
+    async def infobadge(self, ctx, *, query: str):
+        cleaned = query.strip().lower()
+        stripped_brackets = cleaned.strip("[]")
+
+        matched_key = None
+        matched_info = None
+
+        for key, info in ACHIEVEMENTS.items():
+            badge_raw = info["badge"].lower()
+            badge_inner = badge_raw.strip("[]")
+            if (
+                cleaned == key
+                or cleaned == info["name"].lower()
+                or cleaned == badge_raw
+                or stripped_brackets == badge_inner
+            ):
+                matched_key = key
+                matched_info = info
+                break
+
+        if not matched_info:
+            return await ctx.send(f"❌ Could not find a badge matching `{query}`.")
+
+        if matched_info.get("hidden", False):
+            uid = str(ctx.author.id)
+            async with self.pool.acquire() as conn:
+                row = await conn.fetchrow("SELECT unlocked_badges FROM stats WHERE user_id = $1", uid)
+                unlocked = list(row["unlocked_badges"] or []) if row else []
+            if matched_key not in unlocked and not ctx.author.guild_permissions.administrator:
+                return await ctx.send("🔒 That badge belongs to a hidden achievement!")
+
+        status = "✅ Obtainable" if matched_info.get("obtainable", True) else "❌ Unobtainable"
+        embed = discord.Embed(
+            description=(
+                f"**BADGE:** {matched_info['badge']} ({status})\n\n"
+                f"**ACHIEVEMENT:** {matched_info['name']}\n\n"
+                f"**DESCRIPTION:** {matched_info['description']}"
+            ),
+            color=discord.Color.dark_teal()
+        )
+        await ctx.send(embed=embed)
 
     @commands.command()
     @commands.has_permissions(administrator=True)
@@ -300,7 +353,6 @@ class BadgesCog(commands.Cog):
 
         info = ACHIEVEMENTS[key]
         await ctx.send(f"✅ Revoked **{info['badge']} {info['name']}** from **{player.display_name}**.")
-
 
 async def setup(bot):
     await bot.add_cog(BadgesCog(bot, bot.pool))
