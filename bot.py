@@ -476,7 +476,7 @@ class EventCog(commands.Cog):
     @commands.has_permissions(administrator=True)
     async def setwins(self, ctx, member: discord.Member, new_wins: int):
         """Overwrite a user's normal wins"""
-        uid = str(member.id)
+        uid = str(uid)
         row = await self.pool.fetchrow(
             "SELECT wins FROM stats WHERE user_id = $1",
             uid
