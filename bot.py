@@ -299,6 +299,7 @@ class EventCog(commands.Cog):
         await ctx.send(credit_text, suppress_embeds=True)
 
     @commands.command()
+    @commands.has_permissions(administrator=True)
     async def eventreg(self, ctx, player: discord.Member, event_name: str, is_battle_royal: str, placement_or_date: str = None, date: str = None):
         is_br = is_battle_royal.lower() in ("true", "yes", "1", "y")
         uid = str(player.id)
@@ -391,6 +392,7 @@ class EventCog(commands.Cog):
         await ctx.send(embed=embed)
 
     @commands.command()
+    @commands.has_permissions(administrator=True)
     async def checkplacements(self, ctx, member: discord.Member = None):
         """Check raw br_placements stored for a user (for debugging)."""
         member = member or ctx.author
@@ -408,6 +410,7 @@ class EventCog(commands.Cog):
         await ctx.send(f"📊 Raw placements for {member.display_name}:\n```{placements}```")
 
     @commands.command()
+    @commands.has_permissions(administrator=True)
     async def regremove(self, ctx, event_name: str, date: str, player: discord.Member = None):
         """
         Remove a specific event entry for a user.
@@ -466,6 +469,7 @@ class EventCog(commands.Cog):
         await ctx.send(msg)
 
     @commands.command()
+    @commands.has_permissions(administrator=True)
     async def setwins(self, ctx, member: discord.Member, new_wins: int):
         """Overwrite a user's normal wins"""
         row = await self.pool.fetchrow(
@@ -514,6 +518,7 @@ class EventCog(commands.Cog):
         await ctx.send(f"✅ Set {member.display_name}'s wins to {new_wins}.")
 
     @commands.command()
+    @commands.has_permissions(administrator=True)
     async def recalc(self, ctx, member: discord.Member = None):
         """Recalculate wins: all events minus non-1st BR placements."""
         member = member or ctx.author
@@ -549,6 +554,7 @@ class EventCog(commands.Cog):
         await ctx.send(f"✅ Recalculated wins for {member.display_name}: **{total_wins}**")
 
     @commands.command()
+    @commands.has_permissions(administrator=True)
     async def editreg(self, ctx, player: discord.Member, *, args: str):
         uid = str(player.id)
 
@@ -586,6 +592,7 @@ class EventCog(commands.Cog):
 
 
     @commands.command()
+    @commands.has_permissions(administrator=True)
     async def marathonset(self, ctx, player: discord.Member, count: int):
         uid = str(player.id)
         stats = await self.get_user_stats(uid)
@@ -716,6 +723,7 @@ class EventCog(commands.Cog):
             await ctx.send(embed=embed)
     
     @commands.command()
+    @commands.has_permissions(administrator=True)
     async def clone(self, ctx, source: discord.Member, target: discord.Member):
         """Clone all stats from source user to target user without erasing target's data"""
         if source.id == target.id:
@@ -774,6 +782,7 @@ class EventCog(commands.Cog):
 
     
     @commands.command()
+    @commands.has_permissions(administrator=True)
     async def clearall(self, ctx, player: discord.Member):
         uid = str(player.id)
         async with self.pool.acquire() as conn:
@@ -781,6 +790,7 @@ class EventCog(commands.Cog):
         await ctx.send(f"All stats cleared for {player.display_name}.")
 
     @commands.command()
+    @commands.has_permissions(administrator=True)
     async def bulkreg(self, ctx, *args):
         if len(args) < 3:
             await ctx.send("Usage: !bulkreg @user1 @user2 ... EventName Date")
@@ -821,6 +831,7 @@ class EventCog(commands.Cog):
 
 
     @commands.command()
+    @commands.has_permissions(administrator=True)
     async def clearrec(self, ctx, player: discord.Member):
         uid = str(player.id)
         stats = await self.get_user_stats(uid)
