@@ -6,7 +6,7 @@ ACHIEVEMENTS = {
     "tester": {
         "name": "Tester",
         "badge": "[🔧]",
-        "description": "Helped test Zenith / Establishment Minigames.",
+        "description": "Be significant during the testing phase of The Zenith",
         "hidden": True,
         "obtainable": False
     },
