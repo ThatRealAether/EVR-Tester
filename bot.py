@@ -286,6 +286,7 @@ class EventCog(commands.Cog):
         embed = await view.get_embed()
         await ctx.send(embed=embed, view=view)
 
+    @commands.command()
     @commands.has_permissions(administrator=True)
     async def sync(self, ctx):
         self.bot.tree.copy_global_to(guild=ctx.guild)
