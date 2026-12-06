@@ -700,7 +700,7 @@ class EventCog(commands.Cog):
             embed = await view.update_embed()
             await ctx.send(embed=embed, view=view)
 
-       else:
+            else:
             uid = str(player.id)
             data = await self.get_user_stats(uid)
             if not data or (data["wins"] == 0 and not data["br_placements"] and not data["events"] and data["marathon_wins"] == 0 and not data.get("active_badge")):
