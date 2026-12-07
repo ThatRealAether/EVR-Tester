@@ -220,6 +220,7 @@ ACHIEVEMENTS = {
         "obtainable": True,
         "color": 0x000469
     }
+}
 
 ALL_BADGE_PREFIXES = [info["badge"] for info in ACHIEVEMENTS.values()]
 ALL_BADGE_ROLE_NAMES = {f"Badge: {info['name']}" for info in ACHIEVEMENTS.values()}
