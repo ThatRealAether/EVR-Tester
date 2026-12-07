@@ -63,7 +63,7 @@ ACHIEVEMENTS = {
     "captainniche": {
         "name": "Captain Niche",
         "badge": "[🕵️]",
-        "description": "In Property Listing, gain 100 points from a proptery",
+        "description": "In Property Listing, gain 100 points from a property",
         "hidden": False,
         "obtainable": True,
         "color": 0x8A0C84
