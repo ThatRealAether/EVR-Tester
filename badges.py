@@ -112,9 +112,17 @@ ACHIEVEMENTS = {
         "name": "Ladies & Gentleman, we got em'",
         "badge": "[😶]",
         "description": "In Locate The Spy (any gamemode), vote or kill the spy(s) on or within the first round of voting.",
-        "hidden": True,
+        "hidden": False,
         "obtainable": True,
         "color": 0x630982
+    },
+    "pointposer": {
+        "name": "Point Poser",
+        "badge": "[❄️]",
+        "description": "In Frosty Fiasco, hold the frog for 40 seconds or more",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0x8DEEF0
     },
     "proprofiler": {
         "name": "Pro Profiler",
