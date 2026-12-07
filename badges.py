@@ -60,6 +60,22 @@ ACHIEVEMENTS = {
         "obtainable": True,
         "color": 0xFFC200
     },
+    "mastermind": {
+        "name": "Mastermind",
+        "badge": "[🧠]",
+        "description": "In Questionnaire, manage to guess the prompt in 6 questions or less.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0xFC9292
+    },
+    "ontarget": {
+        "name": "On Target",
+        "badge": "[🎯]",
+        "description": "In Property Listing, gain 70 or more points from a property",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0xF04646
+    },
     "captainniche": {
         "name": "Captain Niche",
         "badge": "[🕵️]",
@@ -75,6 +91,14 @@ ACHIEVEMENTS = {
         "hidden": False,
         "obtainable": True,
         "color": 0x694529
+    },
+    "conductor": {
+        "name": "Conductor",
+        "badge": "[⚡]",
+        "description": "In Hot Potato, collect the hot potato, and then within two seconds pass it onto another person.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0xF5EA2A
     },
     "michelanstar": {
         "name": "Michelan Star",
@@ -100,10 +124,18 @@ ACHIEVEMENTS = {
         "obtainable": True,
         "color": 0xC21929
     },
+    "schizophrenic": {
+        "name": "Schizophrenic",
+        "badge": "[😵‍💫]",
+        "description": "In Ghost Hunting, ONLY capture everything BUT the ghost.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0x035B9C
+    },
     "zakbagans": {
         "name": "Zak Bagans",
         "badge": "[👻]",
-        "description": "In Ghost Hunting, you must ONLY capture footage of the ghost and get out alive.",
+        "description": "In Ghost Hunting, ONLY capture footage of the ghost and get out alive.",
         "hidden": False,
         "obtainable": True,
         "color": 0xC21929
