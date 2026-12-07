@@ -449,9 +449,9 @@ class BadgesCog(commands.Cog):
             wins = row["wins"] or 0
             newly_unlocked = []
 
-            if wins >= 1 and "first_win" not in unlocked and ACHIEVEMENTS["first_win"].get("obtainable", True):
-                unlocked.append("first_win")
-                newly_unlocked.append("first_win")
+            if wins >= 1 and "firstvictory" not in unlocked and ACHIEVEMENTS["firstvictory"].get("obtainable", True):
+                unlocked.append("firstvictory")
+                newly_unlocked.append("firstvictory")
 
             if newly_unlocked:
                 await conn.execute(
