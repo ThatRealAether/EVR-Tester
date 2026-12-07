@@ -576,7 +576,7 @@ class BadgesCog(commands.Cog):
             )
 
         info = ACHIEVEMENTS[key]
-        await ctx.send(f"✅ Granted **{info['badge']} {info['name']}** to **{player.display_name}**! They can equip it using `/badges`.")
+        await ctx.send(f"✅ Granted **{info['badge']} {info['name']}** to **{player.display_name}**! They can equip it using `!badges or /badges`.")
 
     @commands.command()
     @commands.has_permissions(administrator=True)
