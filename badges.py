@@ -118,7 +118,7 @@ ACHIEVEMENTS = {
     },
     "proprofiler": {
         "name": "Pro Profiler",
-        "badge": "[<LuigiHeadSSBU:1579290495895478282>]",
+        "badge": "[<:LuigiHeadSSBU:1579290495895478282>]",
         "description": "In Find Luigi, be ahead of 2nd place by 20 or more points by the finish.",
         "hidden": False,
         "obtainable": True,
