@@ -71,7 +71,7 @@ ACHIEVEMENTS = {
     "comininhot": {
         "name": "COMIN' IN HOT",
         "badge": "[🥔]",
-        "description": "In Hot Potato, manage to transfer to kill someone right after transferring the potato to someone.",
+        "description": "In Hot Potato, manage to kill someone right after transferring the potato to someone.",
         "hidden": False,
         "obtainable": True,
         "color": 0x694529
