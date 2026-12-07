@@ -170,7 +170,7 @@ class EventCog(commands.Cog):
                     "# __Achievement Commands__\n"
                     "- **!achievements** - Displays the achievements that you have unlocked, and then everything that you do not have unlocked.\n"
                     "- **!badges** - Displays the badges that you have unlocked, and then gives you a menu to select which badge you want displayed.\n\n"
-                    "- **REQUIRES ADMIN PERMISSIONS TO USE**\n"
+                    "## **REQUIRES ADMIN PERMISSIONS TO USE**\n"
                     "- **!giveachievement [@user] [achievementname]** - Gives the selected user the named achievement\n"
                     "  - `Example: !giveachievement @User ontarget`\n"
                     "- **!removeachievement [@user] [achievementname]** - Removes an achievevment from the selected user\n"
