@@ -9,16 +9,32 @@ ACHIEVEMENTS = {
         "badge": "[🔧]",
         "description": "Be a significant part of The Zenith during it's testing phase.",
         "hidden": True,
-        "obtainable": False,
-        "color": 0x3498DB
+        "obtainable": True,
+        "color": 0x6C8694
     },
-    "first_win": {
+    "firstvictory": {
         "name": "First Victory",
-        "badge": "[🏆]",
+        "badge": "[🥉]",
         "description": "Win your first event.",
         "hidden": False,
         "obtainable": True,
-        "color": 0xF1C40F
+        "color": 0xB86C3E
+    },
+    "honorablevictory": {
+        "name": "Honorable Victory",
+        "badge": "[🥈]",
+        "description": "Win 15 total events",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0x9C9C9C
+    },
+    "winstantvictory": {
+        "name": "Winstant Victory",
+        "badge": "[🥇]",
+        "description": "Win 30 total events",
+        "hidden": True,
+        "obtainable": True,
+        "color": 0xD4C40D
     },
     "commonfolk": {
         "name": "Commonfolk",
@@ -26,9 +42,184 @@ ACHIEVEMENTS = {
         "description": "Consistently attend events for a stretched period of time.",
         "hidden": False,
         "obtainable": True,
-        "color": 0x95A5A6
+        "color": 0x57C25E
+    },
+    "flyaway": {
+        "name": "Fly Away, Fly Away",
+        "badge": "[🪽﻿]",
+        "description": "Bug out in any of the kart games and get sent flying.",
+        "hidden": True,
+        "obtainable": True,
+        "color": 0x94D2FF
+    },
+    "masterofhumanity": {
+        "name": "Master of Humanity",
+        "badge": "[🤔]",
+        "description": "In Questionnaire, manage to guess the prompt in 10 questions or less.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0xFFC200
+    },
+    "captainniche": {
+        "name": "Captain Niche",
+        "badge": "[🕵️]",
+        "description": "In Property Listing, gain 100 points from a proptery",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0x8A0C84
+    },
+    "comininhot": {
+        "name": "COMIN' IN HOT",
+        "badge": "[🥔]",
+        "description": "In Hot Potato, manage to transfer to kill someone right after transferring the potato to someone.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0x694529
+    },
+    "michelanstar": {
+        "name": "Michelan Star",
+        "badge": "[🧑‍🍳]",
+        "description": "In cooking (Co-op or Comp), manage to only get a net-positive record with no deductions to your score for two or more rounds.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0xD9CE45
+    },
+    "hellskitchen": {
+        "name": "Hells Kitchen",
+        "badge": "[👹]",
+        "description": "Get all four monsters in Cooking (Co-op or Comp) to max level, and survive.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0xC21929
+    },
+    "chefskiss": {
+        "name": "Chef's Kiss",
+        "badge": "[💋]",
+        "description": "In Cooking (Co-op or Comp), pass health inspection with the Health Inspector on max difficulty",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0xC21929
+    },
+    "zakbagans": {
+        "name": "Zak Bagans",
+        "badge": "[👻]",
+        "description": "In Ghost Hunting, you must ONLY capture footage of the ghost and get out alive.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0xC21929
+    },
+    "ladiesandgentleman": {
+        "name": "Ladies & Gentleman, we got em'",
+        "badge": "[😶]",
+        "description": "In Locate The Spy (any gamemode), vote or kill the spy(s) on or within the first round of voting.",
+        "hidden": True,
+        "obtainable": True,
+        "color": 0x630982
+    },
+    "proprofiler": {
+        "name": "Pro Profiler",
+        "badge": "[<LuigiHeadSSBU:1579290495895478282>]",
+        "description": "In Find Luigi, be ahead of 2nd place by 20 or more points by the finish.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0x00B038
+    },
+    "respect": {
+        "name": "Respect +2100",
+        "badge": "[👼]",
+        "description": "Remain in good standing within The Zenith",
+        "hidden": True,
+        "obtainable": True,
+        "color": 0xB0FFB1
+    },
+    "howdidwegethere": {
+        "name": "How Did We Get Here",
+        "badge": "[🪣]",
+        "description": "Unlock every obtainable and non-hidden achievement",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0xFFA145
+    },
+    "howdidwegetheretwo": {
+        "name": "How Did We Get Here Too?",
+        "badge": "[🪣2️⃣]",
+        "description": "Unlock every obtainable, seasonal, and hidden achievement",
+        "hidden": True,
+        "obtainable": True,
+        "color": 0xC46D18
+    },
+    "winnerwinner": {
+        "name": "WINNER WINNER",
+        "badge": "[🏅]",
+        "description": "Currently hold a winstreak",
+        "hidden": True,
+        "obtainable": True,
+        "color": 0xEBE891
+    },
+    "chickendinner": {
+        "name": "CHICKEN DINNER",
+        "badge": "[🏅🥉]",
+        "description": "Hold WINNER WINNER for 5 or more events",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0x8F6C46
+    },
+    "turkeydinner": {
+        "name": "CHICKEN DINNER",
+        "badge": "[🏅🥈]",
+        "description": "Hold WINNER WINNER for 10 or more events",
+        "hidden": True,
+        "obtainable": True,
+        "color": 0x855B2A
+    },
+    "superdinner": {
+        "name": "SUPER DINNER",
+        "badge": "[🏅🥇]",
+        "description": "Hold WINNER WINNER for 25 or more events",
+        "hidden": True,
+        "obtainable": True,
+        "color": 0x914A00
+    },
+    "deathanypercent": {
+        "name": "Death Any%",
+        "badge": "[💀]",
+        "description": "Die within 20 seconds of a game starting",
+        "hidden": True,
+        "obtainable": True,
+        "color": 0x2A0059
+    },
+    "somuchfuninthishouse": {
+        "name": "So Much Fun In This House",
+        "badge": "[🛝﻿]",
+        "description": "Survive the Funhouse",
+        "hidden": True,
+        "obtainable": True,
+        "color": 0xD94A4A
+    },
+    "clockingout": {
+        "name": "Clocking Out",
+        "badge": "[🎟️﻿]",
+        "description": "Survive Pizzeria Survival Hard Mode",
+        "hidden": True,
+        "obtainable": True,
+        "color": 0xFF0000
+    },
+    "itstimegoob": {
+        "name": "It's time to have some fun",
+        "badge": "[🧢]",
+        "description": "Encounter, the pony",
+        "hidden": True,
+        "obtainable": False,
+        "color": 0xF5948E
+    },
+    "clockingout": {
+        "name": "Keep Away The Nightmares",
+        "badge": "[⏰]",
+        "description": "Play and survive Nightwatch",
+        "hidden": True,
+        "obtainable": True,
+        "color": 0x000469
     }
-}
 
 ALL_BADGE_PREFIXES = [info["badge"] for info in ACHIEVEMENTS.values()]
 ALL_BADGE_ROLE_NAMES = {f"Badge: {info['name']}" for info in ACHIEVEMENTS.values()}
