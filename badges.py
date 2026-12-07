@@ -118,11 +118,19 @@ ACHIEVEMENTS = {
     },
     "pointposer": {
         "name": "Point Poser",
-        "badge": "[❄️]",
-        "description": "In Frosty Fiasco, hold the frog for 40 seconds or more",
+        "badge": "[⛸️]",
+        "description": "In Frosty Fiasco, gain 20 points.",
         "hidden": False,
         "obtainable": True,
         "color": 0x8DEEF0
+    },
+    "icequeen": {
+        "name": "Ice Queen",
+        "badge": "[🐸]",
+        "description": "In Frosty Fiasco, hold the frog for the entire round.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0x1FDB95
     },
     "proprofiler": {
         "name": "Pro Profiler",
