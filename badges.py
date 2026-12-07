@@ -580,7 +580,7 @@ class BadgesCog(commands.Cog):
 
     @commands.command()
     @commands.has_permissions(administrator=True)
-    async def revokeachievement(self, ctx, player: discord.User, achievement_id: str):
+    async def removeachievement(self, ctx, player: discord.User, achievement_id: str):
         key = achievement_id.lower()
         if key not in ACHIEVEMENTS:
             valid = ", ".join(f"`{k}`" for k in ACHIEVEMENTS.keys())
