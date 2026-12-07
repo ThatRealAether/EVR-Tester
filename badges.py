@@ -550,6 +550,31 @@ class BadgesCog(commands.Cog):
 
     @commands.command()
     @commands.has_permissions(administrator=True)
+    async def clearbadges(self, ctx, player: discord.User):
+        """Clear all unlocked achievements, equipped badge, badge role, and nickname prefix for a user."""
+        uid = str(player.id)
+        async with self.pool.acquire() as conn:
+            row = await conn.fetchrow(
+                "SELECT unlocked_badges, active_badge FROM stats WHERE user_id = $1",
+                uid
+            )
+            if not row or (not row["unlocked_badges"] and not row["active_badge"]):
+                return await ctx.send(f"⚠️ **{player.display_name}** has no badges or achievements to clear.")
+
+            await conn.execute(
+                "UPDATE stats SET unlocked_badges = '{}', active_badge = NULL WHERE user_id = $1",
+                uid
+            )
+
+        extra_notes = ""
+        member = ctx.guild.get_member(player.id) if ctx.guild else None
+        if member:
+            extra_notes = await apply_badge_role_and_nick(member, None)
+
+        await ctx.send(f"✅ Cleared all badges and achievements for **{player.display_name}**.{extra_notes}")
+
+    @commands.command()
+    @commands.has_permissions(administrator=True)
     async def giveachievement(self, ctx, player: discord.User, achievement_id: str):
         key = achievement_id.lower()
         if key not in ACHIEVEMENTS:
