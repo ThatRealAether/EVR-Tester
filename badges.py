@@ -53,7 +53,7 @@ ACHIEVEMENTS = {
         "color": 0x94D2FF
     },
     "masterofhumanity": {
-        "name": "Master of Humanity",
+        "name": "Mastermind",
         "badge": "[🤔]",
         "description": "In Questionnaire, manage to guess the prompt in 10 questions or less.",
         "hidden": False,
@@ -61,9 +61,9 @@ ACHIEVEMENTS = {
         "color": 0xFFC200
     },
     "mastermind": {
-        "name": "Mastermind",
+        "name": "Master of Humanity",
         "badge": "[🧠]",
-        "description": "In Questionnaire, manage to guess the prompt in 6 questions or less.",
+        "description": "In Questionnaire, manage to guess the prompt in 7 questions or less.",
         "hidden": False,
         "obtainable": True,
         "color": 0xFC9292
@@ -87,7 +87,7 @@ ACHIEVEMENTS = {
     "comininhot": {
         "name": "COMIN' IN HOT",
         "badge": "[🥔]",
-        "description": "In Hot Potato, manage to kill someone right after transferring the potato to someone.",
+        "description": "In Hot Potato, manage to kill someone right after transferring the potato to them.",
         "hidden": False,
         "obtainable": True,
         "color": 0x694529
@@ -95,7 +95,7 @@ ACHIEVEMENTS = {
     "conductor": {
         "name": "Conductor",
         "badge": "[⚡]",
-        "description": "In Hot Potato, collect the hot potato, and then within two seconds pass it onto another person.",
+        "description": "In Hot Potato, manage to kill multiple people right after transferring the potato to them.",
         "hidden": False,
         "obtainable": True,
         "color": 0xF5EA2A
@@ -124,10 +124,10 @@ ACHIEVEMENTS = {
         "obtainable": True,
         "color": 0xC21929
     },
-    "schizophrenic": {
-        "name": "Schizophrenic",
+    "paranoia": {
+        "name": "Paranoia",
         "badge": "[😵‍💫]",
-        "description": "In Ghost Hunting, ONLY capture everything BUT the ghost.",
+        "description": "In Ghost Hunting, only capture footage of ghost activity, but nothing of the ghost itself.",
         "hidden": False,
         "obtainable": True,
         "color": 0x035B9C
