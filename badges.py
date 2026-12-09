@@ -32,7 +32,7 @@ ACHIEVEMENTS = {
         "name": "Winstant Victory",
         "badge": "[🥇]",
         "description": "Win 30 total events",
-        "hidden": True,
+        "hidden": False,
         "obtainable": True,
         "color": 0xD4C40D
     },
@@ -47,8 +47,8 @@ ACHIEVEMENTS = {
     "flyaway": {
         "name": "Fly Away, Fly Away",
         "badge": "[🪽﻿]",
-        "description": "Bug out in any of the kart games and get sent flying.",
-        "hidden": True,
+        "description": "Bug out in any of the kart games and get sent flying off the track. (Detatching off of the track counts)",
+        "hidden": False,
         "obtainable": True,
         "color": 0x94D2FF
     },
