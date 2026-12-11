@@ -177,6 +177,8 @@ class EventCog(commands.Cog):
                     "  - `Example: !giveachievement @User ontarget`\n"
                     "- **!removeachievement [@user] [achievementname]** - Removes an achievevment from the selected user\n"
                     "  - `Example: !removeachievement @User schizophrenic`"
+                    "- **!debugachievements** - Lists all fields of each badge.\n"
+                    "- **!achievementstats** - Counts everything in each category, then gives a total."
                 )),
                 ("Dev Commands", (
                     "**REQUIRES HOST PERMISSIONS TO USE**\n"
