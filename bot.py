@@ -55,6 +55,8 @@ GAME_DATA = {
         "karts": "## __Karts__\n"
                 "You and your peers are placed onto a racetrack, your goal is to not be in one of the last 2 positions when you finish, if you are, you get eliminated from the event. Each track has its own obstacles that you need to avoid ranging from icy floors, to giant pinballs in the sky.",
         "art contest": "## __Art Contest__\n"
+                "You are given a prompt, you and everyone else must draw something according to the prompt. They will all be ranked with considering the following, visual quality (less so), story, and how well your drawing follows the prompt.",
+        "art gallery": "## __Art Gallery__\n"
                 "You and everyone else present must draw whatever you want! (following rules ofc). There are no stakes when this game is being played, as it is usually the entire event itself. Your art will be presented to the host and it will be ranked as the following (placement/total). Multiple factors are taken into account, like presentation, story, and visuals. Have fun and relax!",
         "build battle": "## __Build Battle__\n"
                 "Your goal is to build a base during the day, then during the night you will be attacked by monsters, you must fight them off so your base does not get destroyed. This will cycle until the fourth morning so you can repair damages. The ones with the most destroyed bases on the morning of day 4 are eliminated. If your base is completely destroyed before the final day, you are killed prematurely before day 4. On the third night, there is a massive monster that shows up.",
