@@ -52,7 +52,7 @@ ACHIEVEMENTS = {
         "obtainable": True,
         "color": 0x94D2FF
     },
-    "masterofhumanity": {
+    "mastermind": {
         "name": "Mastermind",
         "badge": "[🤔]",
         "description": "In Questionnaire, manage to guess the prompt in 10 questions or less.",
@@ -60,7 +60,7 @@ ACHIEVEMENTS = {
         "obtainable": True,
         "color": 0xFFC200
     },
-    "mastermind": {
+    "masterofhumanity": {
         "name": "Master of Humanity",
         "badge": "[🧠]",
         "description": "In Questionnaire, manage to guess the prompt in 7 questions or less.",
@@ -140,10 +140,18 @@ ACHIEVEMENTS = {
         "obtainable": True,
         "color": 0xC21929
     },
+    "acedetective": {
+        "name": "Ace Detective",
+        "badge": "[🔍]",
+        "description": "In Locate The Spy (any gamemode), vote or kill the spy(s) on or within the second round of voting.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0x4881B5
+    },
     "ladiesandgentleman": {
         "name": "Ladies & Gentleman, we got em'",
         "badge": "[😶]",
-        "description": "In Locate The Spy (any gamemode), vote or kill the spy(s) on or within the first round of voting.",
+        "description": "In Locate The Spy (any gamemode), vote or kill the spy(s) on or within the fourth round of voting.",
         "hidden": False,
         "obtainable": True,
         "color": 0x630982
@@ -171,6 +179,22 @@ ACHIEVEMENTS = {
         "hidden": False,
         "obtainable": True,
         "color": 0x00B038
+    },
+    "proclimber": {
+        "name": "Pro Climber",
+        "badge": "[🪨]",
+        "description": "In Cuptain Climbers, reach the top in a minute.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0xCCCCCC
+    },
+    "top3cupler": {
+        "name": "Top 3 Cuplers",
+        "badge": "[🏆]",
+        "description": "In Cuptain Climbers, make the top 3 on any course.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0xF5C231
     },
     "respect": {
         "name": "Respect +2100",
