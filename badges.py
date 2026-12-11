@@ -2,6 +2,8 @@ import re
 import discord
 from discord import ui
 from discord.ext import commands
+import io
+from PIL import Image
 
 ACHIEVEMENTS = {
     "tester": {
@@ -657,16 +659,27 @@ class BadgesCog(commands.Cog):
             if matched_key not in unlocked and not ctx.author.guild_permissions.administrator:
                 return await ctx.send("🔒 That badge belongs to a hidden achievement!")
 
+        hex_int = matched_info.get("color", 0x1ABC9C)
+        rgb = ((hex_int >> 16) & 255, (hex_int >> 8) & 255, hex_int & 255)
+
+        img = Image.new("RGB", (200, 200), rgb)
+        buffer = io.BytesIO()
+        img.save(buffer, format="PNG")
+        buffer.seek(0)
+        color_file = discord.File(buffer, filename="badge_color.png")
+
         status = "✅ Obtainable" if matched_info.get("obtainable", True) else "❌ Unobtainable"
         embed = discord.Embed(
             description=(
                 f"**BADGE:** {matched_info['badge']} ({status})\n\n"
                 f"**ACHIEVEMENT:** {matched_info['name']}\n\n"
+                f"**COLOR:** `#{hex_int:06X}`\n\n"
                 f"**DESCRIPTION:** {matched_info['description']}"
             ),
-            color=discord.Color(matched_info.get("color", 0x1ABC9C))
+            color=discord.Color(hex_int)
         )
-        await ctx.send(embed=embed)
+        embed.set_thumbnail(url="attachment://badge_color.png")
+        await ctx.send(embed=embed, file=color_file)
 
     @commands.command()
     @commands.has_permissions(administrator=True)
