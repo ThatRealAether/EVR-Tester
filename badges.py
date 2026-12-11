@@ -422,7 +422,7 @@ class DebugAchievementsView(ui.View):
             )
 
         embed = discord.Embed(
-            title=f"🛠️ Debug: All Achievements (Page {self.page + 1}/{self.max_page})",
+            title=f"Debug: All Achievements (Page {self.page + 1}/{self.max_page})",
             description="\n━━━━━━━━━━━━━━━━━━━━\n".join(lines) if lines else "No achievements found.",
             color=discord.Color.dark_teal()
         )
@@ -682,13 +682,6 @@ class BadgesCog(commands.Cog):
                 )
             return newly_unlocked
 
-    @commands.command()
-    @commands.has_permissions(administrator=True)
-    async def debugachievements(self, ctx):
-        """Admin debug view listing all achievements and their raw metadata (3 per page)."""
-        view = DebugAchievementsView(ctx)
-        await ctx.send(embed=view.build_embed(), view=view)
-
     @commands.hybrid_command(description="View unlocked and locked achievements with completion percentage")
     async def achievements(self, ctx, player: discord.Member = None):
         await ctx.defer()
@@ -877,6 +870,13 @@ class BadgesCog(commands.Cog):
 
         info = ACHIEVEMENTS[key]
         await ctx.send(f"✅ Revoked **{info['badge']} {info['name']}** from **{player.display_name}**.")
+
+    @commands.command()
+    @commands.has_permissions(administrator=True)
+    async def debugachievements(self, ctx):
+        """Admin debug view listing all achievements and their raw metadata (3 per page)."""
+        view = DebugAchievementsView(ctx)
+        await ctx.send(embed=view.build_embed(), view=view)
 
 async def setup(bot):
     await bot.add_cog(BadgesCog(bot, bot.pool))
