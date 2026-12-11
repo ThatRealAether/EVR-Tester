@@ -180,8 +180,8 @@ ACHIEVEMENTS = {
         "obtainable": True,
         "color": 0x00B038
     },
-    "proclimber": {
-        "name": "Pro Climber",
+    "rockclimber": {
+        "name": "Rock Climber",
         "badge": "[🪨]",
         "description": "In Cuptain Climbers, reach the top in a minute.",
         "hidden": False,
@@ -195,6 +195,54 @@ ACHIEVEMENTS = {
         "hidden": False,
         "obtainable": True,
         "color": 0xF5C231
+    },
+    "cupcakehunter": {
+        "name": "Cupcake Hunter",
+        "badge": "[🧁]",
+        "description": "In Cupcake Chase, be the one to find, and then capture the cupcake.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0xFF5CB5
+    },
+    "cupcakepredator": {
+        "name": "Cupcake Predator",
+        "badge": "[🍰]",
+        "description": "In Cupcake Chase, catch the Cupcake right as its head start is over.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0xFF5CB5
+    },
+    "obsession": {
+        "name": "Obsession",
+        "badge": "[🪢]",
+        "description": "In Hide Away, get chased and survive 3 times.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0x387AE8
+    },
+    "eyespy": {
+        "name": "Eye Spy",
+        "badge": "[👁️]",
+        "description": "In Zoombox, guess correctly within 30 seconds or within the display expanding.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0xF51673
+    },
+    "lawfulneutral": {
+        "name": "Lawful Neutral",
+        "badge": "[🖌️]",
+        "description": "In Art Contest, stick as closely to the prompt as possible and land top 5.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0x9E1132
+    },
+    "chaoticneutral": {
+        "name": "Chaotic Neutral",
+        "badge": "[🎨]",
+        "description": "In Art Contest, stray away from the prompt as far as possible and land top 3.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0x9518ED
     },
     "respect": {
         "name": "Respect +2100",
@@ -213,7 +261,7 @@ ACHIEVEMENTS = {
         "color": 0xFFA145
     },
     "howdidwegetheretwo": {
-        "name": "How Did We Get Here Too?",
+        "name": "How Did We Get Here Two",
         "badge": "[🪣2️⃣]",
         "description": "Unlock every obtainable, seasonal, and hidden achievement",
         "hidden": True,
