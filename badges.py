@@ -93,7 +93,7 @@ ACHIEVEMENTS = {
         "description": "In Property Listing, gain 100 points from a property",
         "hidden": False,
         "obtainable": True,
-        "color": 0x8A0C84
+        "color": 0x8A0C84,
         "status": "Obtainable"
     },
     "comininhot": {
@@ -375,7 +375,7 @@ ACHIEVEMENTS = {
         "color": 0xF5948E,
         "status": "Hidden"
     },
-    "clockingout": {
+    "keepawaythenightmares": {
         "name": "Keep Away The Nightmares",
         "badge": "[⏰]",
         "description": "Play and survive Nightwatch",
