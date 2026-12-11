@@ -12,7 +12,8 @@ ACHIEVEMENTS = {
         "description": "Be a significant part of The Zenith during it's testing phase.",
         "hidden": True,
         "obtainable": True,
-        "color": 0x6C8694
+        "color": 0x6C8694,
+        "status": "Limited"
     },
     "firstvictory": {
         "name": "First Victory",
@@ -20,7 +21,8 @@ ACHIEVEMENTS = {
         "description": "Win your first event.",
         "hidden": False,
         "obtainable": True,
-        "color": 0xB86C3E
+        "color": 0xB86C3E,
+        "status": "Obtainable"
     },
     "honorablevictory": {
         "name": "Honorable Victory",
@@ -28,7 +30,8 @@ ACHIEVEMENTS = {
         "description": "Win 15 total events",
         "hidden": False,
         "obtainable": True,
-        "color": 0x9C9C9C
+        "color": 0x9C9C9C,
+        "status": "Obtainable"
     },
     "winstantvictory": {
         "name": "Winstant Victory",
@@ -36,7 +39,8 @@ ACHIEVEMENTS = {
         "description": "Win 30 total events",
         "hidden": False,
         "obtainable": True,
-        "color": 0xD4C40D
+        "color": 0xD4C40D,
+        "status": "Obtainable"
     },
     "commonfolk": {
         "name": "Commonfolk",
@@ -44,7 +48,8 @@ ACHIEVEMENTS = {
         "description": "Consistently attend events for a stretched period of time.",
         "hidden": False,
         "obtainable": True,
-        "color": 0x57C25E
+        "color": 0x57C25E,
+        "status": "Obtainable"
     },
     "flyaway": {
         "name": "Fly Away, Fly Away",
@@ -52,7 +57,8 @@ ACHIEVEMENTS = {
         "description": "Bug out in any of the kart games and get sent flying off the track. (Detatching off of the track counts)",
         "hidden": False,
         "obtainable": True,
-        "color": 0x94D2FF
+        "color": 0x94D2FF,
+        "status": "Obtainable"
     },
     "mastermind": {
         "name": "Mastermind",
@@ -60,7 +66,8 @@ ACHIEVEMENTS = {
         "description": "In Questionnaire, manage to guess the prompt in 10 questions or less.",
         "hidden": False,
         "obtainable": True,
-        "color": 0xFFC200
+        "color": 0xFFC200,
+        "status": "Obtainable"
     },
     "masterofhumanity": {
         "name": "Master of Humanity",
@@ -68,7 +75,8 @@ ACHIEVEMENTS = {
         "description": "In Questionnaire, manage to guess the prompt in 7 questions or less.",
         "hidden": False,
         "obtainable": True,
-        "color": 0xFC9292
+        "color": 0xFC9292,
+        "status": "Obtainable"
     },
     "ontarget": {
         "name": "On Target",
@@ -76,7 +84,8 @@ ACHIEVEMENTS = {
         "description": "In Property Listing, gain 70 or more points from a property",
         "hidden": False,
         "obtainable": True,
-        "color": 0xF04646
+        "color": 0xF04646,
+        "status": "Obtainable"
     },
     "captainniche": {
         "name": "Captain Niche",
@@ -85,6 +94,7 @@ ACHIEVEMENTS = {
         "hidden": False,
         "obtainable": True,
         "color": 0x8A0C84
+        "status": "Obtainable"
     },
     "comininhot": {
         "name": "COMIN' IN HOT",
@@ -92,7 +102,8 @@ ACHIEVEMENTS = {
         "description": "In Hot Potato, manage to kill someone right after transferring the potato to them.",
         "hidden": False,
         "obtainable": True,
-        "color": 0x694529
+        "color": 0x694529,
+        "status": "Obtainable"
     },
     "conductor": {
         "name": "Conductor",
@@ -100,7 +111,8 @@ ACHIEVEMENTS = {
         "description": "In Hot Potato, manage to kill multiple people right after transferring the potato to them.",
         "hidden": False,
         "obtainable": True,
-        "color": 0xF5EA2A
+        "color": 0xF5EA2A,
+        "status": "Obtainable"
     },
     "michelanstar": {
         "name": "Michelan Star",
@@ -108,7 +120,8 @@ ACHIEVEMENTS = {
         "description": "In cooking (Co-op or Comp), manage to only get a net-positive record with no deductions to your score for two or more rounds.",
         "hidden": False,
         "obtainable": True,
-        "color": 0xD9CE45
+        "color": 0xD9CE45,
+        "status": "Obtainable"
     },
     "hellskitchen": {
         "name": "Hells Kitchen",
@@ -116,7 +129,8 @@ ACHIEVEMENTS = {
         "description": "Get all four monsters in Cooking (Co-op or Comp) to max level, and survive.",
         "hidden": False,
         "obtainable": True,
-        "color": 0xC21929
+        "color": 0xC21929,
+        "status": "Obtainable"
     },
     "chefskiss": {
         "name": "Chef's Kiss",
@@ -124,7 +138,8 @@ ACHIEVEMENTS = {
         "description": "In Cooking (Co-op or Comp), pass health inspection with the Health Inspector on max difficulty",
         "hidden": False,
         "obtainable": True,
-        "color": 0xC21929
+        "color": 0xC21929,
+        "status": "Obtainable"
     },
     "paranoia": {
         "name": "Paranoia",
@@ -132,7 +147,8 @@ ACHIEVEMENTS = {
         "description": "In Ghost Hunting, only capture footage of ghost activity, but nothing of the ghost itself.",
         "hidden": False,
         "obtainable": True,
-        "color": 0x035B9C
+        "color": 0x035B9C,
+        "status": "Obtainable"
     },
     "zakbagans": {
         "name": "Zak Bagans",
@@ -140,7 +156,8 @@ ACHIEVEMENTS = {
         "description": "In Ghost Hunting, ONLY capture footage of the ghost and get out alive.",
         "hidden": False,
         "obtainable": True,
-        "color": 0xC21929
+        "color": 0xC21929,
+        "status": "Obtainable"
     },
     "acedetective": {
         "name": "Ace Detective",
@@ -148,7 +165,8 @@ ACHIEVEMENTS = {
         "description": "In Locate The Spy (any gamemode), vote or kill the spy(s) on or within the second round of voting.",
         "hidden": False,
         "obtainable": True,
-        "color": 0x4881B5
+        "color": 0x4881B5,
+        "status": "Obtainable"
     },
     "ladiesandgentleman": {
         "name": "Ladies & Gentleman, we got em'",
@@ -156,7 +174,8 @@ ACHIEVEMENTS = {
         "description": "In Locate The Spy (any gamemode), vote or kill the spy(s) on or within the fourth round of voting.",
         "hidden": False,
         "obtainable": True,
-        "color": 0x630982
+        "color": 0x630982,
+        "status": "Obtainable"
     },
     "pointposer": {
         "name": "Point Poser",
@@ -164,7 +183,8 @@ ACHIEVEMENTS = {
         "description": "In Frosty Fiasco, gain 20 points.",
         "hidden": False,
         "obtainable": True,
-        "color": 0x8DEEF0
+        "color": 0x8DEEF0,
+        "status": "Obtainable"
     },
     "icequeen": {
         "name": "Ice Queen",
@@ -172,7 +192,8 @@ ACHIEVEMENTS = {
         "description": "In Frosty Fiasco, hold the frog for the entire round.",
         "hidden": False,
         "obtainable": True,
-        "color": 0x1FDB95
+        "color": 0x1FDB95,
+        "status": "Obtainable"
     },
     "proprofiler": {
         "name": "Pro Profiler",
@@ -180,7 +201,8 @@ ACHIEVEMENTS = {
         "description": "In Find Luigi, be ahead of 2nd place by 20 or more points by the finish.",
         "hidden": False,
         "obtainable": True,
-        "color": 0x00B038
+        "color": 0x00B038,
+        "status": "Obtainable"
     },
     "rockclimber": {
         "name": "Rock Climber",
@@ -188,7 +210,8 @@ ACHIEVEMENTS = {
         "description": "In Cuptain Climbers, reach the top in a minute.",
         "hidden": False,
         "obtainable": True,
-        "color": 0xCCCCCC
+        "color": 0xCCCCCC,
+        "status": "Obtainable"
     },
     "top3cupler": {
         "name": "Top 3 Cuplers",
@@ -196,7 +219,8 @@ ACHIEVEMENTS = {
         "description": "In Cuptain Climbers, make the top 3 on any course.",
         "hidden": False,
         "obtainable": True,
-        "color": 0xF5C231
+        "color": 0xF5C231,
+        "status": "Obtainable"
     },
     "cupcakehunter": {
         "name": "Cupcake Hunter",
@@ -204,7 +228,8 @@ ACHIEVEMENTS = {
         "description": "In Cupcake Chase, be the one to find, and then capture the cupcake.",
         "hidden": False,
         "obtainable": True,
-        "color": 0xFF5CB5
+        "color": 0xFF5CB5,
+        "status": "Obtainable"
     },
     "cupcakepredator": {
         "name": "Cupcake Predator",
@@ -212,7 +237,8 @@ ACHIEVEMENTS = {
         "description": "In Cupcake Chase, catch the Cupcake right as its head start is over.",
         "hidden": False,
         "obtainable": True,
-        "color": 0xFF5CB5
+        "color": 0xFF5CB5,
+        "status": "Obtainable"
     },
     "obsession": {
         "name": "Obsession",
@@ -220,7 +246,8 @@ ACHIEVEMENTS = {
         "description": "In Hide Away, get chased and survive 3 times.",
         "hidden": False,
         "obtainable": True,
-        "color": 0x387AE8
+        "color": 0x387AE8,
+        "status": "Obtainable"
     },
     "eyespy": {
         "name": "Eye Spy",
@@ -228,7 +255,8 @@ ACHIEVEMENTS = {
         "description": "In Zoombox, guess correctly within 30 seconds or within the display expanding.",
         "hidden": False,
         "obtainable": True,
-        "color": 0xF51673
+        "color": 0xF51673,
+        "status": "Obtainable"
     },
     "lawfulneutral": {
         "name": "Lawful Neutral",
@@ -236,7 +264,8 @@ ACHIEVEMENTS = {
         "description": "In Art Contest, stick as closely to the prompt as possible and land top 5.",
         "hidden": False,
         "obtainable": True,
-        "color": 0x9E1132
+        "color": 0x9E1132,
+        "status": "Obtainable"
     },
     "chaoticneutral": {
         "name": "Chaotic Neutral",
@@ -244,7 +273,8 @@ ACHIEVEMENTS = {
         "description": "In Art Contest, stray away from the prompt as far as possible and land top 3.",
         "hidden": False,
         "obtainable": True,
-        "color": 0x9518ED
+        "color": 0x9518ED,
+        "status": "Obtainable"
     },
     "respect": {
         "name": "Respect +2100",
@@ -252,7 +282,8 @@ ACHIEVEMENTS = {
         "description": "Remain in good standing within The Zenith",
         "hidden": True,
         "obtainable": True,
-        "color": 0xB0FFB1
+        "color": 0xB0FFB1,
+        "status": "Variable"
     },
     "howdidwegethere": {
         "name": "How Did We Get Here",
@@ -260,7 +291,8 @@ ACHIEVEMENTS = {
         "description": "Unlock every obtainable and non-hidden achievement",
         "hidden": False,
         "obtainable": True,
-        "color": 0xFFA145
+        "color": 0xFFA145,
+        "status": "Variable"
     },
     "howdidwegetheretwo": {
         "name": "How Did We Get Here Two",
@@ -268,7 +300,8 @@ ACHIEVEMENTS = {
         "description": "Unlock every obtainable, seasonal, and hidden achievement",
         "hidden": True,
         "obtainable": True,
-        "color": 0xC46D18
+        "color": 0xC46D18,
+        "status": "Variable"
     },
     "winnerwinner": {
         "name": "WINNER WINNER",
@@ -276,7 +309,8 @@ ACHIEVEMENTS = {
         "description": "Currently hold a winstreak",
         "hidden": True,
         "obtainable": True,
-        "color": 0xEBE891
+        "color": 0xEBE891,
+        "status": "Variable"
     },
     "chickendinner": {
         "name": "CHICKEN DINNER",
@@ -284,15 +318,17 @@ ACHIEVEMENTS = {
         "description": "Hold WINNER WINNER for 5 or more events",
         "hidden": False,
         "obtainable": True,
-        "color": 0x8F6C46
+        "color": 0x8F6C46,
+        "status": "Obtainable"
     },
     "turkeydinner": {
-        "name": "CHICKEN DINNER",
+        "name": "TURKEY DINNER",
         "badge": "[🏅🥈]",
         "description": "Hold WINNER WINNER for 10 or more events",
         "hidden": True,
         "obtainable": True,
-        "color": 0x855B2A
+        "color": 0x855B2A,
+        "status": "Hidden"
     },
     "superdinner": {
         "name": "SUPER DINNER",
@@ -300,7 +336,8 @@ ACHIEVEMENTS = {
         "description": "Hold WINNER WINNER for 25 or more events",
         "hidden": True,
         "obtainable": True,
-        "color": 0x914A00
+        "color": 0x914A00,
+        "status": "Hidden"
     },
     "deathanypercent": {
         "name": "Death Any%",
@@ -308,7 +345,8 @@ ACHIEVEMENTS = {
         "description": "Die within 20 seconds of a game starting",
         "hidden": True,
         "obtainable": True,
-        "color": 0x2A0059
+        "color": 0x2A0059,
+        "status": "Hidden"
     },
     "somuchfuninthishouse": {
         "name": "So Much Fun In This House",
@@ -316,7 +354,8 @@ ACHIEVEMENTS = {
         "description": "Survive the Funhouse",
         "hidden": True,
         "obtainable": True,
-        "color": 0xD94A4A
+        "color": 0xD94A4A,
+        "status": "Hidden"
     },
     "clockingout": {
         "name": "Clocking Out",
@@ -324,7 +363,8 @@ ACHIEVEMENTS = {
         "description": "Survive Pizzeria Survival Hard Mode",
         "hidden": True,
         "obtainable": True,
-        "color": 0xFF0000
+        "color": 0xFF0000,
+        "status": "Hidden"
     },
     "itstimegoob": {
         "name": "It's time to have some fun",
@@ -332,7 +372,8 @@ ACHIEVEMENTS = {
         "description": "Encounter, the pony",
         "hidden": True,
         "obtainable": False,
-        "color": 0xF5948E
+        "color": 0xF5948E,
+        "status": "Hidden"
     },
     "clockingout": {
         "name": "Keep Away The Nightmares",
@@ -340,12 +381,71 @@ ACHIEVEMENTS = {
         "description": "Play and survive Nightwatch",
         "hidden": True,
         "obtainable": True,
-        "color": 0x000469
+        "color": 0x000469,
+        "status": "Hidden"
     }
 }
 
 ALL_BADGE_PREFIXES = [info["badge"] for info in ACHIEVEMENTS.values()]
 ALL_BADGE_ROLE_NAMES = {f"Badge: {info['name']}" for info in ACHIEVEMENTS.values()}
+
+class DebugAchievementsView(ui.View):
+    def __init__(self, ctx):
+        super().__init__(timeout=180)
+        self.ctx = ctx
+        self.page = 0
+        self.items = list(ACHIEVEMENTS.items())
+        self.per_page = 3
+        self.max_page = max(1, (len(self.items) - 1) // self.per_page + 1)
+        self.update_buttons()
+
+    def update_buttons(self):
+        self.prev_button.disabled = (self.page == 0)
+        self.next_button.disabled = (self.page >= self.max_page - 1)
+
+    def build_embed(self) -> discord.Embed:
+        start = self.page * self.per_page
+        end = start + self.per_page
+        chunk = self.items[start:end]
+
+        lines = []
+        for ach_id, info in chunk:
+            hex_color = f"#{info.get('color', 0x1ABC9C):06X}"
+            lines.append(
+                f"**ID:** `{ach_id}`\n"
+                f"**Name:** {info['badge']} {info['name']}\n"
+                f"**Desc:** {info['description']}\n"
+                f"**Hidden:** `{info.get('hidden', False)}`\n"
+                f"**Obtainable:** `{info.get('obtainable', True)}`\n"
+                f"**Color:** `{hex_color}`\n"
+                f"**Status:** `{info.get('status', 'N/A')}`"
+            )
+
+        embed = discord.Embed(
+            title=f"🛠️ Debug: All Achievements (Page {self.page + 1}/{self.max_page})",
+            description="\n━━━━━━━━━━━━━━━━━━━━\n".join(lines) if lines else "No achievements found.",
+            color=discord.Color.dark_teal()
+        )
+        embed.set_footer(text=f"Total Achievements: {len(self.items)} • Showing {self.per_page} per page")
+        return embed
+
+    @ui.button(label="Previous", style=discord.ButtonStyle.blurple)
+    async def prev_button(self, interaction: discord.Interaction, button: ui.Button):
+        if interaction.user != self.ctx.author:
+            return await interaction.response.send_message("This isn't your session!", ephemeral=True)
+        if self.page > 0:
+            self.page -= 1
+            self.update_buttons()
+            await interaction.response.edit_message(embed=self.build_embed(), view=self)
+
+    @ui.button(label="Next", style=discord.ButtonStyle.blurple)
+    async def next_button(self, interaction: discord.Interaction, button: ui.Button):
+        if interaction.user != self.ctx.author:
+            return await interaction.response.send_message("This isn't your session!", ephemeral=True)
+        if self.page < self.max_page - 1:
+            self.page += 1
+            self.update_buttons()
+            await interaction.response.edit_message(embed=self.build_embed(), view=self)
 
 async def apply_badge_role_and_nick(member: discord.Member, chosen_key: str | None) -> str:
     """Assign colored badge role and prepend badge to member's server nickname."""
@@ -581,6 +681,13 @@ class BadgesCog(commands.Cog):
                     unlocked, uid
                 )
             return newly_unlocked
+
+    @commands.command()
+    @commands.has_permissions(administrator=True)
+    async def debugachievements(self, ctx):
+        """Admin debug view listing all achievements and their raw metadata (3 per page)."""
+        view = DebugAchievementsView(ctx)
+        await ctx.send(embed=view.build_embed(), view=view)
 
     @commands.hybrid_command(description="View unlocked and locked achievements with completion percentage")
     async def achievements(self, ctx, player: discord.Member = None):
