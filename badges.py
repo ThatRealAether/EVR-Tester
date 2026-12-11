@@ -783,6 +783,27 @@ class BadgesCog(commands.Cog):
 
     @commands.command()
     @commands.has_permissions(administrator=True)
+    async def achievementstats(self, ctx):
+        """Admin command showing the number of achievements per status category and the overall total."""
+        category_counts = {}
+        for info in ACHIEVEMENTS.values():
+            category = info.get("status", "Uncategorized")
+            category_counts[category] = category_counts.get(category, 0) + 1
+
+        total = len(ACHIEVEMENTS)
+        lines = [f"**{cat}:** {count}" for cat, count in category_counts.items()]
+        lines.append("━━━━━━━━━━━━━━━━━━━━")
+        lines.append(f"**Total Amount:** {total}")
+
+        embed = discord.Embed(
+            title="Admin: Achievement Breakdown",
+            description="\n".join(lines),
+            color=discord.Color.dark_teal()
+        )
+        await ctx.send(embed=embed)
+    
+    @commands.command()
+    @commands.has_permissions(administrator=True)
     async def clearbadges(self, ctx, player: discord.User):
         """Clear all unlocked achievements, equipped badge, badge role, and nickname prefix for a user."""
         uid = str(player.id)
