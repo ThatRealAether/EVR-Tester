@@ -20,7 +20,7 @@ class Secret(commands.Cog):
             "**!theycallme**\n"
             "**!evilfuckingbabies**\n"
             "**!itstime**\n"
-            "**!ike**
+            "**!ike**"
         )
         await ctx.send(commands_list)
 
