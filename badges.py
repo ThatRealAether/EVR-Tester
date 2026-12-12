@@ -204,6 +204,15 @@ ACHIEVEMENTS = {
         "color": 0x00B038,
         "status": "Obtainable"
     },
+    "professionalprofilerplotline": {
+        "name": "Professional Profiler Plotline",
+        "badge": "[🚽]",
+        "description": "Beat the host in a 1v1 in Find Luigi.",
+        "hidden": True,
+        "obtainable": True,
+        "color": 0x4F0FA3,
+        "status": "Hidden"
+    },
     "rockclimber": {
         "name": "Rock Climber",
         "badge": "[🪨]",
@@ -274,6 +283,15 @@ ACHIEVEMENTS = {
         "hidden": False,
         "obtainable": True,
         "color": 0x9518ED,
+        "status": "Obtainable"
+    },
+    "lightscameraaction": {
+        "name": "LIGHTS, CAMERA, ACTION!",
+        "badge": "[🎭]",
+        "description": "In Acting, manage to impress the host, (modifiers aren't included).",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0xC068FC,
         "status": "Obtainable"
     },
     "respect": {
