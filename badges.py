@@ -524,19 +524,27 @@ class AchievementsView(ui.View):
         self.target_user = target_user
         self.page = 0
 
-        valid_unlocked = [k for k in unlocked if k in ACHIEVEMENTS]
-        public_keys = [k for k, v in ACHIEVEMENTS.items() if not v.get("hidden", False)]
-        unlocked_hidden = [k for k in valid_unlocked if ACHIEVEMENTS[k].get("hidden", False)]
-        locked_hidden_count = sum(
-            1 for k, v in ACHIEVEMENTS.items()
-            if v.get("hidden", False) and k not in valid_unlocked
-        )
+        excluded_statuses = {"Hidden", "Limited"}
 
-        self.earned_count = len(valid_unlocked)
-        self.total_count = len(public_keys) + len(unlocked_hidden)
+        valid_unlocked = [k for k in unlocked if k in ACHIEVEMENTS]
+        progression_keys = [
+            k for k, v in ACHIEVEMENTS.items()
+            if v.get("status") not in excluded_statuses and not v.get("hidden", False)
+        ]
+
+        progression_earned = [k for k in valid_unlocked if k in progression_keys]
+        self.earned_count = len(progression_earned)
+        self.total_count = len(progression_keys)
         self.percentage = round((self.earned_count / self.total_count) * 100, 1) if self.total_count > 0 else 0.0
 
-        locked_visible = [k for k in public_keys if k not in valid_unlocked]
+        self.bonus_earned = len(valid_unlocked) - self.earned_count
+
+        locked_visible = [k for k in progression_keys if k not in valid_unlocked]
+
+        locked_hidden_count = sum(
+            1 for k, v in ACHIEVEMENTS.items()
+            if (v.get("hidden", False) or v.get("status") == "Hidden") and k not in valid_unlocked
+        )
 
         per_page = 6
         self.pages = []
@@ -576,8 +584,9 @@ class AchievementsView(ui.View):
 
     def build_embed(self) -> discord.Embed:
         section_title, lines = self.pages[self.page]
+        bonus_text = f" (+{self.bonus_earned} Bonus)" if self.bonus_earned > 0 else ""
         header = (
-            f"**Earned:** {self.earned_count} / {self.total_count} (**{self.percentage}%**)\n"
+            f"**Earned:** {self.earned_count} / {self.total_count} (**{self.percentage}%**){bonus_text}\n"
             f"━━━━━━━━━━━━━━━━━━━━\n"
             f"### {section_title}\n\n"
         )
@@ -589,6 +598,23 @@ class AchievementsView(ui.View):
         embed.set_footer(text=f"Page {self.page + 1}/{len(self.pages)} • Use /badges or !badges to equip unlocked badges")
         return embed
 
+    @ui.button(label="Previous", style=discord.ButtonStyle.blurple)
+    async def prev_button(self, interaction: discord.Interaction, button: ui.Button):
+        if interaction.user != self.ctx.author:
+            return await interaction.response.send_message("This isn't your session!", ephemeral=True)
+        if self.page > 0:
+            self.page -= 1
+            self.update_buttons()
+            await interaction.response.edit_message(embed=self.build_embed(), view=self)
+
+    @ui.button(label="Next", style=discord.ButtonStyle.blurple)
+    async def next_button(self, interaction: discord.Interaction, button: ui.Button):
+        if interaction.user != self.ctx.author:
+            return await interaction.response.send_message("This isn't your session!", ephemeral=True)
+        if self.page < len(self.pages) - 1:
+            self.page += 1
+            self.update_buttons()
+            await interaction.response.edit_message(embed=self.build_embed(), view=self)
     @ui.button(label="Previous", style=discord.ButtonStyle.blurple)
     async def prev_button(self, interaction: discord.Interaction, button: ui.Button):
         if interaction.user != self.ctx.author:
