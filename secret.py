@@ -19,7 +19,8 @@ class Secret(commands.Cog):
             "**!rannum**\n"
             "**!theycallme**\n"
             "**!evilfuckingbabies**\n"
-            "**!itstime**"
+            "**!itstime**\n"
+            "**!ike**
         )
         await ctx.send(commands_list)
 
@@ -58,6 +59,10 @@ class Secret(commands.Cog):
     @commands.command()
     async def killaether(self, ctx):
         await ctx.send("i agree")
+
+    @commands.command()
+    async def ike(self, ctx):
+        await ctx.send("https://klipy.com/gifs/fire-emblem-engage-smash-bros-1")
 
     @commands.command()
     async def evilfuckingbabies(self, ctx):
