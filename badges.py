@@ -177,10 +177,10 @@ ACHIEVEMENTS = {
         "color": 0x630982,
         "status": "Obtainable"
     },
-    "pointposer": {
-        "name": "Point Poser",
+    "extravagantevasion": {
+        "name": "Extravagant Evasion",
         "badge": "[⛸️]",
-        "description": "In Frosty Fiasco, gain 20 points.",
+        "description": "In Frosty Fiasco, do not get tagged for any of the three rounds.",
         "hidden": False,
         "obtainable": True,
         "color": 0x8DEEF0,
@@ -188,11 +188,11 @@ ACHIEVEMENTS = {
     },
     "icequeen": {
         "name": "Ice Queen",
-        "badge": "[🐸]",
-        "description": "In Frosty Fiasco, hold the frog for the entire round.",
+        "badge": "[❄️]",
+        "description": "In Frosty Fiasco, manage to tag everyone within 3 minutes",
         "hidden": False,
         "obtainable": True,
-        "color": 0x1FDB95,
+        "color": 0x8CD9FF,
         "status": "Obtainable"
     },
     "proprofiler": {
@@ -292,6 +292,69 @@ ACHIEVEMENTS = {
         "hidden": False,
         "obtainable": True,
         "color": 0xC068FC,
+        "status": "Obtainable"
+    },
+    "freeadvertising": {
+        "name": "Free Advertising",
+        "badge": "[👋]",
+        "description": "In Gathering, convince 5 people to join the Zenith",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0x60C414,
+        "status": "Obtainable"
+    },
+    "janepopuli": {
+        "name": "Jane Populi",
+        "badge": "[🎫]",
+        "description": "In Gathering, convince 8 people to join the Zenith",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0xA8D41C,
+        "status": "Obtainable"
+    },
+    "chiefdiplomat": {
+        "name": "Chief Diplomat",
+        "badge": "[✉️]",
+        "description": "In Gathering, convince 10 people to join the Zenith",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0x2BE3D5,
+        "status": "Obtainable"
+    },
+    "architect": {
+        "name": "I AM A FUCKING ARCHITECT",
+        "badge": "[⚒️]",
+        "description": "In Build Battle, have your build land first place for its aesthetic and its lack of heavy damage.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0xBFB354,
+        "status": "Obtainable"
+    },
+    "bankteller": {
+        "name": "Bank Teller",
+        "badge": "[🪙]",
+        "description": "In Overseer, hold 15 or more tokens.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0xFFC20A,
+        "status": "Obtainable"
+    },
+    "monsterhunter": {
+        "name": "Monster Hunter",
+        "badge": "[😈]",
+        "description": "In Overseer, get pointed out by the Monster for 10 seconds and not be shot.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0xBE56CC,
+        "status": "Obtainable"
+    },
+    "ramram": {
+        "name": "Ram Ram",
+        "badge": "[💿]",
+        "description": "In XCross, get a kill streak of 6 or more.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0xE84205,
         "status": "Obtainable"
     },
     "respect": {
