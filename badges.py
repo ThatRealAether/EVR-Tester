@@ -321,10 +321,19 @@ ACHIEVEMENTS = {
         "color": 0x2BE3D5,
         "status": "Obtainable"
     },
-    "architect": {
-        "name": "I AM A FUCKING ARCHITECT",
+    "iamsteve": {
+        "name": "I AM STEVE",
         "badge": "[⚒️]",
         "description": "In Build Battle, have your build land first place for its aesthetic and its lack of heavy damage.",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0x5065DE,
+        "status": "Obtainable"
+    },
+    "iamafuckingarchitect": {
+        "name": "I AM A FUCKING ARCHITECT",
+        "badge": "[🌕]",
+        "description": "In Build Battle, while competing against 5 others or more, land at least 3rd place without ever repairing your build.",
         "hidden": False,
         "obtainable": True,
         "color": 0xBFB354,
