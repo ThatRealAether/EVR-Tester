@@ -447,6 +447,15 @@ ACHIEVEMENTS = {
         "color": 0xD94A4A,
         "status": "Hidden"
     },
+    "appraisal": {
+        "name": "Appraisal",
+        "badge": "[🌟]",
+        "description": "Have the Hostess' approval.",
+        "hidden": True,
+        "obtainable": True,
+        "color": 0xF213CC,
+        "status": "Hidden"
+    },
     "clockingout": {
         "name": "Clocking Out",
         "badge": "[🎟️﻿]",
