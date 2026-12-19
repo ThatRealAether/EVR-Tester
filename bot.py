@@ -48,8 +48,8 @@ GAME_DATA = {
                 "You and your peers are at the start of a bridge trying to cross it to get into a facility. But, something named *Helper Bot* is blocking your path, one by one you must go up and convince him to pass, succeed, and you make it through, fail, and you are killed. **DO NOT USE WINS AS AN ARGUEMENT TO GET INSIDE, THINK OF IT AS GETTING INTO CHARACTER**.",
         "property listing": "## __Property Listing__\n"
                 "The opposite of questionnaire, you will be given a prompt and then you and your peers must come up with descriptors for said prompt. The more niche it is, the more points you get. But if you have to *really* stretch it to make it work, you get less points. capping out at 20. The person with the least points at the end of each round dies.",
-        # "city rushdown": "## __City Rushdown (Currently not in play)__\n"
-        #        "The game takes place in a huge and booming city, except you are stuck on a platform. Your goal is to not die from electrocution, if the purple electricity happens to get passed to you, pass it to others by colliding with their bounding box.",
+        "city rushdown": "## __City Rushdown (Currently not in play)__\n"
+                "The game takes place in a huge and booming city, except you are stuck on a platform. Your goal is to not die from electrocution, if the purple electricity happens to get passed to you, pass it to others by colliding with their bounding box.",
         "hook chasers": "## __Hook Chasers__\n"
                 "Hook Chasers is all about aerial tag, everyone except one random person every round. The tagger's goal is to tag everyone, the runner's goal is to run away, the time for each round ranges from 8-15 minutes depending on player count. The tagger gets points for tagging people, runners get points for time alive, the person with the least amount of points every round dies.",
         "karts": "## __Karts__\n"
@@ -98,6 +98,33 @@ EVENT_ALIASES = {
     "Locate the Spy": ["Locate the Spy", "LtS Doubles", "LtS Legacy"],
     "Battle Royal": ["Battle Royal", "Mini-Royal", "Co-operative Royal", "Prize Battle Royal $10"] 
 }
+
+async def db_fetchrow(pool, query, *args):
+    for attempt in range(2):
+        try:
+            async with pool.acquire() as conn:
+                return await conn.fetchrow(query, *args)
+        except (asyncpg.ConnectionDoesNotExistError, asyncpg.InterfaceError):
+            if attempt == 1:
+                raise
+
+async def db_fetch(pool, query, *args):
+    for attempt in range(2):
+        try:
+            async with pool.acquire() as conn:
+                return await conn.fetch(query, *args)
+        except (asyncpg.ConnectionDoesNotExistError, asyncpg.InterfaceError):
+            if attempt == 1:
+                raise
+
+async def db_execute(pool, query, *args):
+    for attempt in range(2):
+        try:
+            async with pool.acquire() as conn:
+                return await conn.execute(query, *args)
+        except (asyncpg.ConnectionDoesNotExistError, asyncpg.InterfaceError):
+            if attempt == 1:
+                raise
 
 class GameModal(discord.ui.Modal, title="Look up a Game"):
     game_name = discord.ui.TextInput(
@@ -242,57 +269,58 @@ class EventCog(commands.Cog):
             await interaction.response.edit_message(embed=embed, view=self)
 
     async def save_user_stats(self, uid, wins, br_placements, events, marathon_wins):
-        async with self.pool.acquire() as conn:
-            await conn.execute(
-                """
-                INSERT INTO stats (user_id, wins, br_placements, events, marathon_wins)
-                VALUES ($1, $2, $3, $4, $5)
-                ON CONFLICT (user_id) DO UPDATE
-                SET wins = EXCLUDED.wins,
-                    br_placements = EXCLUDED.br_placements,
-                    events = EXCLUDED.events,
-                    marathon_wins = EXCLUDED.marathon_wins
-                """,
-                uid, wins, br_placements, events, marathon_wins
-            )
+        await db_execute(
+            self.pool,
+            """
+            INSERT INTO stats (user_id, wins, br_placements, events, marathon_wins)
+            VALUES ($1, $2, $3, $4, $5)
+            ON CONFLICT (user_id) DO UPDATE
+            SET wins = EXCLUDED.wins,
+                br_placements = EXCLUDED.br_placements,
+                events = EXCLUDED.events,
+                marathon_wins = EXCLUDED.marathon_wins
+            """,
+            uid, wins, br_placements, events, marathon_wins
+        )
 
     async def get_stats(self):
-        async with self.pool.acquire() as conn:
-            rows = await conn.fetch("SELECT user_id, wins, br_placements, events, marathon_wins, active_badge FROM stats")
-            data = {}
-            for row in rows:
-                data[row['user_id']] = {
-                    "wins": row['wins'],
-                    "br_placements": row['br_placements'] or [],
-                    "events": row['events'] or [],
-                    "marathon_wins": row['marathon_wins'] or 0,
-                    "active_badge": row['active_badge'],
-                }
-            return data
+        rows = await db_fetch(
+            self.pool,
+            "SELECT user_id, wins, br_placements, events, marathon_wins, active_badge FROM stats"
+        )
+        data = {}
+        for row in rows:
+            data[row['user_id']] = {
+                "wins": row['wins'],
+                "br_placements": row['br_placements'] or [],
+                "events": row['events'] or [],
+                "marathon_wins": row['marathon_wins'] or 0,
+                "active_badge": row['active_badge'],
+            }
+        return data
 
     async def get_user_stats(self, user_id):
-        async with self.pool.acquire() as conn:
-            row = await conn.fetchrow(
-                "SELECT wins, br_placements, events, marathon_wins, active_badge FROM stats WHERE user_id=$1",
-                user_id
-            )
-            if row:
-                br_placements = row['br_placements'] or []
-                events = row['events'] or []
+        row = await db_fetchrow(
+            self.pool,
+            "SELECT wins, br_placements, events, marathon_wins, active_badge FROM stats WHERE user_id=$1",
+            user_id
+        )
+        if row:
+            br_placements = row['br_placements'] or []
+            events = row['events'] or []
 
-                br_wins = sum(1 for placement in br_placements if placement == "1st")
-                total_wins = len(events) + br_wins
+            br_wins = sum(1 for placement in br_placements if placement == "1st")
+            total_wins = len(events) + br_wins
 
-                return {
-                    "wins": total_wins,
-                    "br_placements": br_placements,
-                    "events": events,
-                    "marathon_wins": row['marathon_wins'] or 0,
-                    "active_badge": row['active_badge'],
-                }
-            else:
-                return {"wins": 0, "br_placements": [], "events": [], "marathon_wins": 0, "active_badge": None}
-
+            return {
+                "wins": total_wins,
+                "br_placements": br_placements,
+                "events": events,
+                "marathon_wins": row['marathon_wins'] or 0,
+                "active_badge": row['active_badge'],
+            }
+        else:
+            return {"wins": 0, "br_placements": [], "events": [], "marathon_wins": 0, "active_badge": None}
 
     @commands.command()
     async def list(self, ctx):
@@ -368,7 +396,7 @@ class EventCog(commands.Cog):
         """Show variety breakdown for a specific user."""
         member = member or ctx.author
 
-        rows = await self.pool.fetch(
+        rows = await db_fetch(self.pool, 
             "SELECT events FROM stats WHERE user_id = $1",
             str(member.id)
         )
@@ -409,7 +437,7 @@ class EventCog(commands.Cog):
         """Check raw br_placements stored for a user (for debugging)."""
         member = member or ctx.author
 
-        rows = await self.pool.fetch(
+        rows = await db_fetch(self.pool, 
             "SELECT br_placements FROM stats WHERE user_id = $1",
             str(member.id)
         )
@@ -432,7 +460,7 @@ class EventCog(commands.Cog):
         user = player or ctx.author
         uid = str(user.id)
 
-        row = await self.pool.fetchrow(
+        row = await db_fetchrow(self.pool,
             "SELECT wins, br_placements, events, marathon_wins FROM stats WHERE user_id = $1",
             uid
         )
@@ -485,7 +513,7 @@ class EventCog(commands.Cog):
     async def setwins(self, ctx, member: discord.Member, new_wins: int):
         """Overwrite a user's normal wins"""
         uid = str(member.id)
-        row = await self.pool.fetchrow(
+        row = await db_fetchrow(self.pool,
             "SELECT wins FROM stats WHERE user_id = $1",
             uid
         )
@@ -524,7 +552,7 @@ class EventCog(commands.Cog):
             if not getattr(view, "confirmed", False):
                 return
 
-        await self.pool.execute(
+        await db_execute(self.pool,
             """
             INSERT INTO stats (user_id, wins)
             VALUES ($1, $2)
@@ -542,7 +570,7 @@ class EventCog(commands.Cog):
         member = member or ctx.author
         user_id = str(member.id)
 
-        rows = await self.pool.fetch(
+        rows = await db_fetch(self.pool,
             "SELECT events, br_placements FROM stats WHERE user_id = $1",
             user_id
         )
@@ -564,7 +592,7 @@ class EventCog(commands.Cog):
         if total_wins < 0:
             total_wins = 0
 
-        await self.pool.execute(
+        await db_execute(self.pool,
             "UPDATE stats SET wins = $1 WHERE user_id = $2",
             total_wins, user_id
         )
@@ -752,7 +780,7 @@ class EventCog(commands.Cog):
         if source.id == target.id:
             return await ctx.send("❌ You can’t clone stats onto the same user.")
 
-        source_totals = await self.pool.fetchrow(
+        source_totals = await db_fetchrow(self.pool,
             "SELECT br_placements, events, marathon_wins FROM stats WHERE user_id = $1",
             str(source.id)
         )
@@ -760,7 +788,7 @@ class EventCog(commands.Cog):
         if not source_totals:
             return await ctx.send(f"⚠️ {source.display_name} has no stats to clone.")
 
-        target_totals = await self.pool.fetchrow(
+        target_totals = await db_fetchrow(self.pool,
             "SELECT br_placements, events, marathon_wins FROM stats WHERE user_id = $1",
             str(target.id)
         )
@@ -769,17 +797,17 @@ class EventCog(commands.Cog):
             new_br = target_totals["br_placements"] + source_totals["br_placements"]
             new_marathon = target_totals["marathon_wins"] + source_totals["marathon_wins"]
             new_events = target_totals["events"] + source_totals["events"]
-            await self.pool.execute(
+            await db_execute(self.pool,
                 "UPDATE stats SET br_placements = $1, events = $2, marathon_wins = $3 WHERE user_id = $4",
                 new_br, new_events, new_marathon, str(target.id)
             )
         else:
-            await self.pool.execute(
+            await db_execute(self.pool,
                 "INSERT INTO stats (user_id, br_placements, events, marathon_wins) VALUES ($1, $2, $3, $4)",
                 str(target.id), source_totals["br_placements"], source_totals["events"], source_totals["marathon_wins"]
             )    
     
-        event_rows = await self.pool.fetch(
+        event_rows = await db_fetch(self.pool,
             "SELECT br_placements, events, marathon_wins FROM stats WHERE user_id = $1",
             str(source.id)
         )
@@ -787,7 +815,7 @@ class EventCog(commands.Cog):
         cloned_count = 0
         for row in event_rows:
             try:
-                await self.pool.execute(
+                await db_execute(self.pool,
                     """
                     INSERT INTO stats (user_id, br_placements, events, marathon_wins)
                     VALUES ($1, $2, $3, $4)
@@ -809,7 +837,7 @@ class EventCog(commands.Cog):
     async def clearall(self, ctx, player: discord.Member):
         uid = str(player.id)
         async with self.pool.acquire() as conn:
-            await conn.execute("DELETE FROM stats WHERE user_id=$1", uid)
+            await db_execute(self.pool, "DELETE FROM stats WHERE user_id=$1", uid)
         await ctx.send(f"All stats cleared for {player.display_name}.")
 
     @commands.command()
@@ -947,7 +975,7 @@ class EventCog(commands.Cog):
         await ctx.defer()
         game_name_lower = game_name.lower()
         async with self.pool.acquire() as conn:
-            rows = await conn.fetch("SELECT user_id, events FROM stats")
+            rows = await db_fetch(self.pool, "SELECT user_id, events FROM stats")
 
         matched_entries = []
         for row in rows:
@@ -1084,7 +1112,13 @@ async def main():
         print("Error: DATABASE_URL not set.")
         return
 
-    pool = await asyncpg.create_pool(DATABASE_URL)
+    pool = await asyncpg.create_pool(
+        DATABASE_URL,
+        min_size=0,
+        max_size=5,
+        max_inactive_connection_lifetime=60,
+        command_timeout=30,
+    )
     bot = DiscordBot(pool)
     await bot.start(TOKEN)
 
