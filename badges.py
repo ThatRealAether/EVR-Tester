@@ -2,6 +2,7 @@ import re
 import discord
 from discord import ui
 from discord.ext import commands
+import asyncpg
 import io
 from PIL import Image
 
@@ -485,6 +486,24 @@ ACHIEVEMENTS = {
     }
 }
 
+async def db_fetchrow(pool, query, *args):
+    for attempt in range(2):
+        try:
+            async with pool.acquire() as conn:
+                return await conn.fetchrow(query, *args)
+        except (asyncpg.ConnectionDoesNotExistError, asyncpg.InterfaceError):
+            if attempt == 1:
+                raise
+
+async def db_execute(pool, query, *args):
+    for attempt in range(2):
+        try:
+            async with pool.acquire() as conn:
+                return await conn.execute(query, *args)
+        except (asyncpg.ConnectionDoesNotExistError, asyncpg.InterfaceError):
+            if attempt == 1:
+                raise
+
 ALL_BADGE_PREFIXES = [info["badge"] for info in ACHIEVEMENTS.values()]
 ALL_BADGE_ROLE_NAMES = {f"Badge: {info['name']}" for info in ACHIEVEMENTS.values()}
 
@@ -761,12 +780,12 @@ class BadgeSelect(ui.Select):
             new_badge = info["badge"]
             msg = f"✅ Equipped **{info['badge']} {info['name']}**!"
 
-        async with self.cog.pool.acquire() as conn:
-            await conn.execute(
-                "UPDATE stats SET active_badge = $1 WHERE user_id = $2",
-                new_badge, self.user_id
-            )
-
+        await db_execute(
+            self.cog.pool,
+            "UPDATE stats SET active_badge = $1 WHERE user_id = $2",
+            new_badge, self.user_id
+        )
+        
         extra_notes = ""
         if isinstance(interaction.user, discord.Member):
             extra_notes = await apply_badge_role_and_nick(interaction.user, chosen_key)
@@ -784,10 +803,10 @@ class BadgesCog(commands.Cog):
         self.pool = pool
 
     async def check_and_grant_auto_achievements(self, uid: str):
-        async with self.pool.acquire() as conn:
-            row = await conn.fetchrow(
-                "SELECT wins, unlocked_badges FROM stats WHERE user_id = $1",
-                uid
+            row = await db_fetchrow(
+            self.pool,
+            "SELECT wins, unlocked_badges FROM stats WHERE user_id = $1",
+            uid
             )
             if not row:
                 return []
@@ -801,7 +820,8 @@ class BadgesCog(commands.Cog):
                 newly_unlocked.append("firstvictory")
 
             if newly_unlocked:
-                await conn.execute(
+                await db_execute(
+                    self.pool,
                     "UPDATE stats SET unlocked_badges = $1 WHERE user_id = $2",
                     unlocked, uid
                 )
@@ -815,11 +835,12 @@ class BadgesCog(commands.Cog):
 
         await self.check_and_grant_auto_achievements(uid)
 
-        async with self.pool.acquire() as conn:
-            row = await conn.fetchrow(
-                "SELECT unlocked_badges FROM stats WHERE user_id = $1",
-                uid
-            )
+        row = await db_fetchrow(
+            self.pool,
+            "SELECT unlocked_badges FROM stats WHERE user_id = $1",
+            uid
+        )
+
 
         unlocked = list(row["unlocked_badges"] or []) if row else []
         view = AchievementsView(ctx, target, unlocked)
@@ -832,11 +853,11 @@ class BadgesCog(commands.Cog):
 
         await self.check_and_grant_auto_achievements(uid)
 
-        async with self.pool.acquire() as conn:
-            row = await conn.fetchrow(
-                "SELECT unlocked_badges, active_badge FROM stats WHERE user_id = $1",
-                uid
-            )
+        row = await db_fetchrow(
+            self.pool,
+            "SELECT unlocked_badges, active_badge FROM stats WHERE user_id = $1",
+            uid
+        )
 
         unlocked = list(row["unlocked_badges"] or []) if row else []
         current_badge = row["active_badge"] if row else None
@@ -878,9 +899,8 @@ class BadgesCog(commands.Cog):
 
         if matched_info.get("hidden", False):
             uid = str(ctx.author.id)
-            async with self.pool.acquire() as conn:
-                row = await conn.fetchrow("SELECT unlocked_badges FROM stats WHERE user_id = $1", uid)
-                unlocked = list(row["unlocked_badges"] or []) if row else []
+            row = await db_fetchrow(self.pool, "SELECT unlocked_badges FROM stats WHERE user_id = $1", uid)
+            unlocked = list(row["unlocked_badges"] or []) if row else []
             if matched_key not in unlocked and not ctx.author.guild_permissions.administrator:
                 return await ctx.send("🔒 That badge belongs to a hidden achievement!")
 
@@ -932,18 +952,19 @@ class BadgesCog(commands.Cog):
     async def clearbadges(self, ctx, player: discord.User):
         """Clear all unlocked achievements, equipped badge, badge role, and nickname prefix for a user."""
         uid = str(player.id)
-        async with self.pool.acquire() as conn:
-            row = await conn.fetchrow(
-                "SELECT unlocked_badges, active_badge FROM stats WHERE user_id = $1",
-                uid
-            )
-            if not row or (not row["unlocked_badges"] and not row["active_badge"]):
-                return await ctx.send(f"⚠️ **{player.display_name}** has no badges or achievements to clear.")
+        row = await db_fetchrow(
+            self.pool,
+            "SELECT unlocked_badges, active_badge FROM stats WHERE user_id = $1",
+            uid
+        )
+        if not row or (not row["unlocked_badges"] and not row["active_badge"]):
+            return await ctx.send(f"⚠️ **{player.display_name}** has no badges or achievements to clear.")
 
-            await conn.execute(
-                "UPDATE stats SET unlocked_badges = '{}', active_badge = NULL WHERE user_id = $1",
-                uid
-            )
+        await db_execute(
+            self.pool,
+            "UPDATE stats SET unlocked_badges = '{}', active_badge = NULL WHERE user_id = $1",
+            uid
+        )
 
         extra_notes = ""
         member = ctx.guild.get_member(player.id) if ctx.guild else None
@@ -961,23 +982,23 @@ class BadgesCog(commands.Cog):
             return await ctx.send(f"❌ Unknown achievement `{key}`. Valid IDs: {valid}")
 
         uid = str(player.id)
-        async with self.pool.acquire() as conn:
-            row = await conn.fetchrow("SELECT unlocked_badges FROM stats WHERE user_id = $1", uid)
-            unlocked = list(row["unlocked_badges"] or []) if row else []
+        row = await db_fetchrow(self.pool, "SELECT unlocked_badges FROM stats WHERE user_id = $1", uid)
+        unlocked = list(row["unlocked_badges"] or []) if row else []
 
-            if key in unlocked:
-                return await ctx.send(f"⚠️ **{player.display_name}** already has **{ACHIEVEMENTS[key]['name']}**.")
+        if key in unlocked:
+            return await ctx.send(f"⚠️ **{player.display_name}** already has **{ACHIEVEMENTS[key]['name']}**.")
 
-            unlocked.append(key)
-            await conn.execute(
-                """
-                INSERT INTO stats (user_id, unlocked_badges)
-                VALUES ($1, $2)
-                ON CONFLICT (user_id) DO UPDATE
-                SET unlocked_badges = EXCLUDED.unlocked_badges
-                """,
-                uid, unlocked
-            )
+        unlocked.append(key)
+        await db_execute(
+            self.pool,
+            """
+            INSERT INTO stats (user_id, unlocked_badges)
+            VALUES ($1, $2)
+            ON CONFLICT (user_id) DO UPDATE
+            SET unlocked_badges = EXCLUDED.unlocked_badges
+            """,
+            uid, unlocked
+        )
 
         info = ACHIEVEMENTS[key]
         await ctx.send(f"✅ Granted **{info['badge']} {info['name']}** to **{player.display_name}**! They can equip it using `!badges or /badges`.")
@@ -991,24 +1012,25 @@ class BadgesCog(commands.Cog):
             return await ctx.send(f"❌ Unknown achievement `{key}`. Valid IDs: {valid}")
 
         uid = str(player.id)
-        async with self.pool.acquire() as conn:
-            row = await conn.fetchrow(
-                "SELECT unlocked_badges, active_badge FROM stats WHERE user_id = $1",
-                uid
-            )
-            if not row or key not in (row["unlocked_badges"] or []):
-                return await ctx.send(f"⚠️ **{player.display_name}** does not have **{ACHIEVEMENTS[key]['name']}**.")
+        row = await db_fetchrow(
+            self.pool,
+            "SELECT unlocked_badges, active_badge FROM stats WHERE user_id = $1",
+            uid
+        )
+        if not row or key not in (row["unlocked_badges"] or []):
+            return await ctx.send(f"⚠️ **{player.display_name}** does not have **{ACHIEVEMENTS[key]['name']}**.")
 
-            unlocked = [k for k in row["unlocked_badges"] if k != key]
-            active_badge = row["active_badge"]
-            was_equipped = (active_badge == ACHIEVEMENTS[key]["badge"])
-            if was_equipped:
-                active_badge = None
+        unlocked = [k for k in row["unlocked_badges"] if k != key]
+        active_badge = row["active_badge"]
+        was_equipped = (active_badge == ACHIEVEMENTS[key]["badge"])
+        if was_equipped:
+            active_badge = None
 
-            await conn.execute(
-                "UPDATE stats SET unlocked_badges = $1, active_badge = $2 WHERE user_id = $3",
-                unlocked, active_badge, uid
-            )
+        await db_execute(
+            self.pool,
+            "UPDATE stats SET unlocked_badges = $1, active_badge = $2 WHERE user_id = $3",
+            unlocked, active_badge, uid
+        )
 
         member = ctx.guild.get_member(player.id) if ctx.guild else None
         if was_equipped and member:
