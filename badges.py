@@ -367,6 +367,24 @@ ACHIEVEMENTS = {
         "color": 0xE84205,
         "status": "Obtainable"
     },
+    "headofsecurity": {
+        "name": "Head of Security",
+        "badge": "[🍕]",
+        "description": "Survive Pizzeria Survival Hard Mode",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0x642487,
+        "status": "Obtainable"
+    },
+    "chickendinner": {
+        "name": "CHICKEN DINNER",
+        "badge": "[🏅🥉]",
+        "description": "Hold WINNER WINNER for 5 or more events",
+        "hidden": False,
+        "obtainable": True,
+        "color": 0x8F6C46,
+        "status": "Obtainable"
+    },
     "respect": {
         "name": "Respect +2100",
         "badge": "[👼]",
@@ -394,6 +412,15 @@ ACHIEVEMENTS = {
         "color": 0xC46D18,
         "status": "Variable"
     },
+    "grilla": {
+        "name": "Grilla",
+        "badge": "[🦍]",
+        "description": "Beat Pizzeria Survival hard mode test",
+        "hidden": True,
+        "obtainable": True,
+        "color": 0x3B3B3B,
+        "status": "Variable"
+    },
     "winnerwinner": {
         "name": "WINNER WINNER",
         "badge": "[🏅]",
@@ -402,15 +429,6 @@ ACHIEVEMENTS = {
         "obtainable": True,
         "color": 0xEBE891,
         "status": "Variable"
-    },
-    "chickendinner": {
-        "name": "CHICKEN DINNER",
-        "badge": "[🏅🥉]",
-        "description": "Hold WINNER WINNER for 5 or more events",
-        "hidden": False,
-        "obtainable": True,
-        "color": 0x8F6C46,
-        "status": "Obtainable"
     },
     "turkeydinner": {
         "name": "TURKEY DINNER",
